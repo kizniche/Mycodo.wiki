@@ -24,7 +24,7 @@ tests/software_tests/test_mycodo_flask/test_endpoints.py .......
 ============================== 7 passed in 1.00 seconds ==============================
 
 ``` 
- - Later have a look at pytest's ```--help`` command for more info.  The command shown above just tells pytest to run everything in the ```test_endpoints.py``` module.  
+ - Later have a look at pytest's ```--help``` command for more info.  The command shown above just tells pytest to run everything in the ```test_endpoints.py``` module.  
 
 
 #### How to run a specific tests
