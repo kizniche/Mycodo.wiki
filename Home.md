@@ -4,4 +4,6 @@
 
 ###[Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
 
+###[Testing](https://github.com/kizniche/Mycodo/wiki/Translations)
+
 ###[Testing](https://github.com/kizniche/Mycodo/wiki/Testing)
