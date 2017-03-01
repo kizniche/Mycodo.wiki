@@ -2,8 +2,10 @@
 
 ##Contents
 
+###[File Structure](https://github.com/kizniche/Mycodo/wiki/File-Structure)
+
 ###[Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
 
-###[Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
-
 ###[Testing](https://github.com/kizniche/Mycodo/wiki/Testing)
+
+###[Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
