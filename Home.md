@@ -2,6 +2,8 @@
 
 ##Contents
 
+###[Backup and Restore](https://github.com/kizniche/Mycodo/wiki/Backup-and-Restore)
+
 ###[Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
 
 ###[File Structure](https://github.com/kizniche/Mycodo/wiki/File-Structure)
