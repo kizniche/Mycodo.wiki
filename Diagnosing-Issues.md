@@ -44,9 +44,9 @@ You can monitor the logging output by continuously tailing the log file:
 
 ```tail -f /var/log/mycodo/mycodo.log
 
-To terminate the daemon, you can use two methods. If the daemon was started with ```sudo service mycodo start```, use ```sudo service mycodo stop``` to stop it. If the daemon was started by directly invoking mycodo_daemon.py, then the following command may be used to terminate the daemon:
+To terminate the daemon, you can use two methods. If the daemon was started with ```sudo service mycodo start```, use ```sudo service mycodo stop``` to stop it. If the daemon was started by directly invoking mycodo_daemon.py, as done in the above debug commands, then the following command should be used to terminate the daemon:
 
-```python ~/Mycodo/mycodo/mycodo_client.py -t```
+```python ~/Mycodo/mycodo/mycodo_client.py --terminate```
 
 ## Flask (Frontend)
 
