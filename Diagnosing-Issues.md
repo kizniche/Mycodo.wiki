@@ -22,17 +22,13 @@ Ensure the daemon isn't running:
 
 Check if the daemon is still running:
 
-```ps aux | grep mycodo_daemon```
+```ps -C mycodo_daemon.py```
 
-If you see the mycodo_daemon.py process running after it was instructed to stop, then we will have to kill it. With the process ID from the ```ps aux``` command, above, enter that number in place of the "0000" in the following command:
+If you see the mycodo_daemon.py process running after it was instructed to stop, then we will have to kill it. With the process ID from the ```ps``` command, above, enter that number in place of the "0000" in the following command:
 
 ```sudo kill -9 0000```
 
-Issue the ```ps aux``` command again to verify it has been killed:
-
-```ps -C mycodo_daemon.py```
-
-Remove the lock file:
+Execute ```ps -C mycodo_daemon.py``` again to verify it has been killed. Remove the lock file:
 
 ```sudo rm -rf /var/lock/mycodo.pid```
 
@@ -54,9 +50,7 @@ If you experience errors while navigating the web interface, you may be presente
 
 ### Debug Mode
 
-Follow these steps to start the web server in debug mode.
-
-Stop apache2 that's running the Flask WSGI app which is the web server that hosts the web user interface:
+Follow these steps to start the web server in debug mode. Stop apache2 that's running the Flask WSGI app which is the web server that hosts the web user interface:
 
 ```sudo /etc/init.d/apache2 stop```
 
