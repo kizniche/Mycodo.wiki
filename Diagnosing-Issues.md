@@ -30,7 +30,7 @@ If you see the mycodo_daemon.py process running after it was instructed to stop,
 
 Issue the ```ps aux``` command again to verify it has been killed:
 
-```ps aux | grep mycodo_daemon```
+```ps -C mycodo_daemon.py```
 
 Remove the lock file:
 
