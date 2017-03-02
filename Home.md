@@ -17,3 +17,5 @@
 ###[Testing](https://github.com/kizniche/Mycodo/wiki/Testing)
 
 ###[Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
+
+###[/User Roles](https://github.com/kizniche/Mycodo/wiki/User-Roles)
