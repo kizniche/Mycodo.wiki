@@ -1,4 +1,8 @@
-To create your own translation, use the following commands.
+Translation support has been added but there is currently a lack of translation languages. If you know another language and would like to create translations, use this guide.
+
+Each language translation is contained in a messages.po file, and this file is all that's required for Mycodo to translate texts. After creating or updating this file, either email me this file (contact me at [kylegabriel.com/contact](http://kylegabriel.com/contact)) or make a pull request with that file to this repository.
+
+## Creating a New Translation
 
 ```cd ~/Mycodo/mycodo```
 
@@ -10,15 +14,30 @@ Create the translation for the new language (in this case it is 'es' for Spanish
 
 ```pybabel init -i messages.pot -d mycodo_flask/translations -l es```
 
-There will now be the file 'messages.po' created in ~/Mycodo/mycodo/mycodo_flask/translations/es/LC_MESSAGES/
+There will now be the file 'messages.po' created in ~/Mycodo/mycodo/mycodo_flask/translations/es/LC_MESSAGES/messages.po. Edit this file (I used [poedit](https://poedit.net/)) by entering the translation to each English word or phrase, then save. 
 
-Edit messages.po (I used [poedit](https://poedit.net/)) to edit and save the translation for each translatable word or phrase.
+If this is a new language, add the appropriate name and language code to Mycodo/mycodo/config.py in the ```LANGUAGES``` dictionary:
 
-Finally, compile the new translation.
+```python
+LANGUAGES = {
+    'en': 'English',
+    'fr': 'Français (French)',
+    'es': 'Español (Spanish)',
+    'ko': '한국어 (Korean)'
+}
+```
+
+Then, compile the new translation.
 
 ```pybabel compile -d mycodo_flask/translations```
 
-If you would like to rescan for translatable text and update your language's messages.po file (or add translations to an already-created messages.po) without losing your previous translation work, use the following commands instead of the above commands. Then edit with poedit (or similar app) and compile for it to take effect.
+Finally, restart the web interface to test the display in Mycodo.
+
+```sudo /etc/init.d/apache2 restart```
+
+## Update a Preexisting Translation
+
+If you would like to rescan for new translatable texts and update a preexisting messages.po file without losing previous translation work, use the following commands instead of the above commands. Then edit with poedit (or similar app) and compile for it to take effect.
 
 ```
 pybabel extract -F babel.cfg -k lazy_gettext -o messages.pot .
@@ -26,6 +45,6 @@ pybabel update --ignore-obsolete -i messages.pot -d mycodo_flask/translations
 pybabel compile -d mycodo_flask/translations
 ```
 
-The important file is ~/Mycodo/mycodo/mycodo_flask/translations/##/LC_MESSAGES/messages.po (with '##' representing the language code, e.g. 'es' for spanish, 'fr' for French) that should either be sent to me or added to a pull request. This is how the new translations can be incorporated into Mycodo.
+## Reading
 
 Refer to [The Flask Mega-Tutorial, Part XIV: I18n and L10n](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-xiv-i18n-and-l10n) for more details of this process.
