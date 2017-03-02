@@ -38,7 +38,7 @@ Remove the lock file:
 
 Start the daemon in debug mode:
 
-```sudo python ~/Mycodo/mycodo/mycodo_daemon.py -d```
+```sudo python ~/Mycodo/mycodo/mycodo_daemon.py --debug```
 
 You can monitor the logging output by continuously tailing the log file:
 
@@ -62,7 +62,7 @@ Stop apache2 that's running the Flask WSGI app which is the web server that host
 
 Start the web UI in debug mode:
 
-```sudo python ~/Mycodo/mycodo/mycodo_flask/start_flask_ui.py -d```
+```sudo python ~/Mycodo/mycodo/mycodo_flask/start_flask_ui.py --debug```
 
 The debug log will appear in the terminal. Now attempt to cause the error again, and a more verbose error message should be presented to you.
 
