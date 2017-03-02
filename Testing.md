@@ -1,4 +1,4 @@
-#### How to run all of the tests in test_endpoints.py
+### How to run all of the tests in test_endpoints.py
  - Attach your virutal environment (mine is called ```mycodo_py2_venv```)
 ```bash
 mac:mycodo username$ source ~/PythonVirtualEnvironments/mycodo_py2_venv/bin/activate
@@ -27,7 +27,7 @@ tests/software_tests/test_mycodo_flask/test_endpoints.py .......
  - Later have a look at pytest's ```--help``` command for more info.  The command shown above just tells pytest to run everything in the ```test_endpoints.py``` module.  
 
 
-#### How to run a specific test
+### How to run a specific test
  - Move into the ```Mycodo/mycodo``` directory with your virtual environment attached
  - Just like the previous command, we call pytest using the ```python -m``` command, but this time we use pytest's ```-k``` flag to only run tests that match an expression.  In this case, let's run the  ```test_user_can_login``` function.
 ```bash
