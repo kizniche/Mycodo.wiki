@@ -1,4 +1,4 @@
-If you are having an issue, such as pages not loading or the daemon not starting, the first thing to do is to look over the logs for anything that resembles an error. These are the common logs that may give an indication of the issue:
+Being experimental software, there may be issues from time to time with the web user interface (frontend) or the daemon (backend). If you are having an issue, such as pages not loading or the daemon not starting, the first thing to do is to look over the logs for anything that resembles an error. Use the timestamps in the logs to identify the spot where the issue occurred. These are the common logs that may give an indication of the issue:
 
 ```
 /var/log/apache2/error.log
