@@ -8,6 +8,8 @@
 
 ###[Directory Structure](https://github.com/kizniche/Mycodo/wiki/Directory-Structure)
 
+###[Preserving Custom Code](https://github.com/kizniche/Mycodo/wiki/Preserving-Custom-Code)
+
 ###[Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
 
 ###[Sensors and Devices](https://github.com/kizniche/Mycodo/wiki/Sensors-and-Devices)
