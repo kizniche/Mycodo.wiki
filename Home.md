@@ -6,7 +6,7 @@
 
 ###[Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
 
-###[File Structure](https://github.com/kizniche/Mycodo/wiki/File-Structure)
+###[Directory Structure](https://github.com/kizniche/Mycodo/wiki/Directory-Structure)
 
 ###[Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
 
