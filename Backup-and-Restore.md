@@ -1,49 +1,55 @@
-If you would like to create a full backup that includes all the sensor data, which can be used to set up Mycodo on a new system as it was on the old, you can follow these steps:
+Currently only the Mycodo settings are backed up when the system is upgraded from the Upgrade option of the web UI. If you would like to create a full backup that includes all the sensor data, which can be used to set up Mycodo on a new system as it was on the old, you can follow these steps:
 
-Backup the influx databases:
+# Backup
+
+### Backup the influx databases
 
 ```bash
 influxd backup <path-to-metastore-backup>
 influxd backup -database mycodo_db <path-to-database-backup>
 ```
  
-Backup the Mycodo databases:
+### Backup the Mycodo databases
 
 ```bash
 cd ~/Mycodo/databases
 tar zcf ~/Mycodo-databases.tar.gz users.db mycodo.db
 ```
 
-Then, on the new system, assign the same IP as the old system (if using the remote admin).
+# Restore
 
-Clone the latest Mycodo from github (ensure [prerequisites](#install-notes) are taken care of first):
+On the new system, assign the same IP as the old system (if using the remote admin).
+
+### Clone the latest Mycodo from github
+
+Note: ensure [prerequisites](#install-notes) are taken care of first
 
 ```bash
 cd ~
 clone git clone https://github.com/kizniche/Mycodo
 ```
 
-Extract the Mycodo databases back to Mycodo/databases:
+### Extract the databases
 
 ```bash
 tar zxvf ~/Mycodo-databases.tar.gz -C ~/Mycodo/databases
 ```
 
-To ensure your databases are up-to-date and compatible with the latest version of Mycodo, run:
+### Update the databases
 
 ```bash
 cd ~/Mycodo/databases
 alembic upgrade head
 ```
 
-Execute the Mycodo setup.sh script:
+### Execute the Mycodo setup.sh script
 
 ```bash
 cd ~/Mycodo/install
 sudo /bin/bash setup.sh
 ```
 
-Restore the influx databases:
+### Restore the influx databases
 
 ```bash
 service influxdb stop
