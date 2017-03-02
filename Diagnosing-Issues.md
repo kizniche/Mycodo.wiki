@@ -8,7 +8,13 @@ If you are having an issue, such as pages not loading or the daemon not starting
 
 Next will be to start the frontend and/or the backend in debug mode. This will generate verbose log messages that should give an indication of where the issue is, if not the actual error itself.
 
-## Daemon (Backend) Debug Mode
+## Daemon (Backend)
+
+The status of the daemon's service can be checked
+
+```sudo service mycodo status```
+
+### Debug Mode
 
 Ensure the daemon isn't running:
 
@@ -42,9 +48,13 @@ To stop the daemon from running, issue the following command:
 
 ```python ~/Mycodo/mycodo/mycodo_client.py -t```
 
-## Flask (Frontend) Debug Mode
+## Flask (Frontend)
 
-If you experience errors while navigating the web interface, you may be presented with a page informing you there's been an error, but not much more information than that. To receive a verbose output that includes a traceback of the error, the web UI will need to be running in debug mode when the error occurs. Follow these steps to start it in debug mode.
+If you experience errors while navigating the web interface, you may be presented with a page informing you there's been an error, but not much more information than that. To receive a verbose output that includes a traceback of the error, the web UI will need to be running in debug mode when the error occurs. 
+
+### Debug Mode
+
+Follow these steps to start the web server in debug mode.
 
 Stop apache2 that's running the Flask WSGI app which is the web server that hosts the web user interface:
 
