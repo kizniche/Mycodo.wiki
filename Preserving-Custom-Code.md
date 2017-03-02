@@ -12,7 +12,7 @@ Save uncommitted changes to git stack (use ```git stash list``` to see the stack
 
 Update Mycodo
 
-Apply the last saved changes to updated version (<code>git stash pop</code> can be used to apply changes from the stack and then drop the stack)
+Apply the last saved changes to updated version (```git stash pop``` can be used to apply changes from the stack and then drop the stack)
 
 ```git stash apply```
 
@@ -28,7 +28,7 @@ Stash changes
 
 ```git stash```
 
-Stash output in a patch file (add <code>--binary</code> option after <code>-p</code> if we also need to stash binary files: <code>git stash show -p --binary > name.patch</code>)
+Stash output in a patch file (add ```--binary``` option after ```-p``` if we also need to stash binary files: ```git stash show -p --binary > name.patch```)
 
 ```git stash show -p > name.patch```
 
