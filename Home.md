@@ -2,6 +2,8 @@
 
 ##Contents
 
+###[Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
+
 ###[File Structure](https://github.com/kizniche/Mycodo/wiki/File-Structure)
 
 ###[Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
