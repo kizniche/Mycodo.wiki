@@ -18,4 +18,4 @@
 
 ###[Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
 
-###[/User Roles](https://github.com/kizniche/Mycodo/wiki/User-Roles)
+###[User Roles](https://github.com/kizniche/Mycodo/wiki/User-Roles)
