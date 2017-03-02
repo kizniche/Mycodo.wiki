@@ -1,7 +1,7 @@
 
 Certain sensors will require extra steps to be taken in order to set up the interface for communication. This includes I<sup>2</sup>C, one-wire, and UART.
 
-# Sensor Interfaces
+## Sensor Interfaces
 
 Sensors are categorized below by their communication interface.
 
@@ -56,13 +56,13 @@ The I<sup>2</sup>C interface should be enabled with `raspi-config`.
 > [Chirp](https://wemakethings.net/chirp/) Moisture, light, and temperature
 
 
-# Edge Detection
+## Edge Detection
 
 The detection of a changing signal, for instance a simple switch completing a circuit, requires the use of edge detection. By detecting a rising edge (LOW to HIGH), a falling edge (HIGH to LOW), or both, actions or events can be triggered. The GPIO chosen to detect the signal should be equipped with an appropriate resistor that either pulls the GPIO up [to 5-volts] or down [to ground]. The option to enable the internal pull-up or pull-down resistors is not available for safety reasons. Use your own resistor to pull the GPIO high or low.
 
 Examples of devices that can be used with edge detection: simple switches and buttons, PIR motion sensors, reed switches, hall effect sensors, float switches, and more.
 
-# Devices
+## Devices
 
 ### I<sup>2</sup>C Multiplexers
 
