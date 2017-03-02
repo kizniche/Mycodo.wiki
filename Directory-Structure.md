@@ -1,4 +1,4 @@
-This is the file structure of Mycodo, so it may assist anyone to understand or modify the system. I'll try to keep this current.
+This is the structure of Mycodo, so it may assist anyone to understand or modify the system. I'll try to keep this current.
 
 
 ```
