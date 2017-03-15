@@ -14,6 +14,7 @@ Mycodo/
 │   ├── notes.db
 │   ├── statistics.csv - Anonymous statistics data
 │   └── users.db - User settings
+├── env - Python virtual environment
 ├── init_databases.py - Script to create SQLite databases and users
 ├── install
 │   ├── crontab.sh - Ensures proper line is in crontab
@@ -79,8 +80,9 @@ Mycodo/
 │   ├── scripts - Miscellaneous helper and test scripts and functions
 │   │   ├── mycodo_wrapper.c - Source to binary that's setuid, for upgrades 
 │   │   ├── restore_mycodo.sh - Script to restore a backed-up Mycodo version
-│   │   ├── upgrade_mycodo_release.sh - Updates Mycodo to the latest release
-│   │   ├── update_post.sh - Post update commands (from the latest release)
+│   │   ├── upgrade_commands.sh - Upgrade commands
+│   │   ├── upgrade_mycodo_release.sh - Upgrades Mycodo to the latest release
+│   │   ├── upgrade_post.sh - Post upgrade commands (from the latest release)
 │   │   └── ...
 │   ├── sensors - Python modules for sensors
 │   │   ├── am2315.py
