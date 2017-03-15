@@ -1,18 +1,16 @@
 ### How to run all of the tests in test_endpoints.py
- - Attach your virutal environment (mine is called ```mycodo_py2_venv```)
-```bash
-mac:mycodo username$ source ~/PythonVirtualEnvironments/mycodo_py2_venv/bin/activate
-(mycodo_py2_venv)mac:mycodo username$ 
-```
+ - Attach your virutal environment
+
+```source ~/Mycodo/env/activate```
 
  - move into the ```Mycodo/mycodo``` directory
-```bash
-(mycodo_py2_venv)mac:Mycodo username$ cd mycodo
-```
+
+```cd ~/Mycodo/mycodo```
 
  - call pytest through the python command using the ```-m``` flag to set the correct python path (which avoids import errors)
-```bash 
-(mycodo_py2_venv)mac:mycodo username$ python -m pytest tests/software_tests/test_mycodo_flask/test_endpoints.py
+
+```
+python -m pytest tests/software_tests/test_mycodo_flask/test_endpoints.py
 
 ============================== test session starts ==============================
 platform darwin -- Python 2.7.11, pytest-3.0.3, py-1.4.31, pluggy-0.4.0
@@ -31,7 +29,8 @@ tests/software_tests/test_mycodo_flask/test_endpoints.py .......
  - Move into the ```Mycodo/mycodo``` directory with your virtual environment attached
  - Just like the previous command, we call pytest using the ```python -m``` command, but this time we use pytest's ```-k``` flag to only run tests that match an expression.  In this case, let's run the  ```test_user_can_login``` function.
 ```bash
-(mycodo_py2_venv)mac:mycodo username$ python -m pytest tests/software_tests/test_mycodo_flask/test_endpoints.py -k test_user_can_login
+python -m pytest tests/software_tests/test_mycodo_flask/test_endpoints.py -k test_user_can_login
+
 ============================== test session starts ==============================
 platform darwin -- Python 2.7.11, pytest-3.0.3, py-1.4.31, pluggy-0.4.0
 rootdir: /Users/username/PycharmProjects/Mycodo/mycodo, inifile: 
