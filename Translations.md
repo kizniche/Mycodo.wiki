@@ -40,6 +40,7 @@ Finally, restart the web interface to test the display in Mycodo.
 If you would like to rescan for new translatable texts and update a preexisting messages.po file without losing previous translation work, use the following commands instead of the above commands. Then edit with poedit (or similar app) and compile for it to take effect.
 
 ```
+cd ~/Mycodo/mycodo
 pybabel extract -F babel.cfg -k lazy_gettext -o messages.pot .
 pybabel update --ignore-obsolete -i messages.pot -d mycodo_flask/translations
 pybabel compile -d mycodo_flask/translations
