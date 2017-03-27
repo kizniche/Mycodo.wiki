@@ -43,6 +43,8 @@ The I<sup>2</sup>C interface should be enabled with `raspi-config`.
 
 > [Atlas Scientific PT-1000](http://www.atlas-scientific.com/product_pages/kits/temp_kit.html) Temperature
 
+> [BH1750](https://www.dfrobot.com/product-531.html) Light
+
 > [BME280](https://www.bosch-sensortec.com/bst/products/all_products/bme280) Barometric pressure, humidity, and temperature
 
 > [BMP085, BMP180](https://learn.adafruit.com/using-the-bmp085-with-raspberry-pi) Barometric pressure and temperature
