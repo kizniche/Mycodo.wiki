@@ -8,4 +8,5 @@
 * [Preserving Custom Code](https://github.com/kizniche/Mycodo/wiki/Preserving-Custom-Code)
 * [Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
 * [Testing](https://github.com/kizniche/Mycodo/wiki/Testing)
+* [TODO](https://github.com/kizniche/Mycodo/wiki/TODO)
 * [Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
