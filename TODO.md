@@ -1,9 +1,9 @@
 ## TODO
 
-* Support Serial Port Expander
-* Support more Atlas Scientific sensors
+* Add support for a Serial Port Expander
+* Add support for more Atlas Scientific sensors
 * Add PID filters (of input or output) and alternate PID functions
-* Add support for wireless communication (z-wave, xbee, or other)
+* Add support for more wireless communication (z-wave, xbee, or other)
 * Support for PWM and servo/stepper motors
 * Continue development of Remote Admin Dashboard to monitor other Mycodo servers
 * Add graph export options (width, height, scale)
