@@ -1,52 +1,48 @@
-Currently only the Mycodo settings are backed up when the system is upgraded from the Upgrade option of the web UI. If you would like to create a full backup that includes all the sensor data, which can be used to set up Mycodo on a new system as it was on the old, you can follow these steps:
+### Mycodo
 
-## Backup
+Mycodo can be backed up and restored from the web UI, under the Configure -> Backup/Restore page. However, if you cannot access this page or prefer to do it from the command line, you may do so with the following commands.
+
+#### Backup the currently installed Mycodo
+
+```bash
+sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-create
+```
+
+#### Restore a previously backed-up Mycodo
+
+```bash
+sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore <restore_backup>
+```
+
+Replace ```<restore_backup>``` with the backup you would like restored. It must be the full location. Use the following command to see what backups exist.
+
+```bash
+ls -l /var/Mycodo-backups
+```
+
+Example output
+
+```bash
+pi@raspberry:~$ ls -l /var/Mycodo-backups
+drwxrwxr-x 9 mycodo mycodo 4096 Jun 19 23:33 Mycodo-backup-2017-06-23_02-07-50-5.0.35
+drwxrwxr-x 9 mycodo mycodo 4096 Jun 19 23:33 Mycodo-backup-2017-07-06_19-04-27-5.0.41
+```
+
+The full restore command to select the earlier version from this example would be
+
+```bash
+sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/Mycodo-backups/Mycodo-backup-2017-07-06_19-04-27-5.0.41
+```
+
+### InfluxDB
+
+An influxdb backup will save all the sensor, relay, and PID data.
 
 #### Backup the influx databases
 
 ```bash
 influxd backup <path-to-metastore-backup>
 influxd backup -database mycodo_db <path-to-database-backup>
-```
- 
-#### Backup the Mycodo databases
-
-```bash
-cd ~/Mycodo/databases
-tar zcf ~/Mycodo-databases.tar.gz users.db mycodo.db
-```
-
-## Restore
-
-On the new system, assign the same IP as the old system (if using the remote admin).
-
-#### Clone the latest Mycodo from github
-
-Note: ensure [prerequisites](#install-notes) are taken care of first
-
-```bash
-cd ~
-clone git clone https://github.com/kizniche/Mycodo
-```
-
-#### Extract the databases
-
-```bash
-tar zxvf ~/Mycodo-databases.tar.gz -C ~/Mycodo/databases
-```
-
-#### Update the databases
-
-```bash
-cd ~/Mycodo/databases
-alembic upgrade head
-```
-
-#### Execute the Mycodo setup.sh script
-
-```bash
-cd ~/Mycodo/install
-sudo /bin/bash setup.sh
 ```
 
 #### Restore the influx databases
@@ -58,7 +54,3 @@ influxd restore -datadir /var/lib/influxdb/data <path-to-database-backup>
 sudo chown -R influxdb:influxdb /var/lib/influxdb
 service influxdb start
 ```
-
-The order of these events are important, because databases will be created and services started while the setup.sh script is running, so certain commands need to be done before this happens.
-
-You could also copy the influx databases and just copy the entire Mycodo directory (archive to preserve permissions) to a new system, but I was writing from the perspective of backing up the most minimal set of data, so if a system became corrupt somewhere, the backups could be restored to a new system.
