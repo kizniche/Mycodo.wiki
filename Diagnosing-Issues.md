@@ -35,7 +35,7 @@ Execute ```ps -C mycodo_daemon.py``` again to verify it has been killed. Remove 
 
 Start the daemon in debug mode:
 
-```sudo ~/Mycodo/env/python ~/Mycodo/mycodo/mycodo_daemon.py --debug```
+```sudo ~/Mycodo/env/bin/python ~/Mycodo/mycodo/mycodo_daemon.py --debug```
 
 You can monitor the logging output by continuously tailing the log file:
 
@@ -43,7 +43,7 @@ You can monitor the logging output by continuously tailing the log file:
 
 To terminate the daemon, you can use two methods. If the daemon was started with ```sudo service mycodo start```, use ```sudo service mycodo stop``` to stop it. If the daemon was started by directly invoking mycodo_daemon.py, as done in the above debug commands, then the following command should be used to terminate the daemon:
 
-```~/Mycodo/env/python ~/Mycodo/mycodo/mycodo_client.py --terminate```
+```~/Mycodo/env/bin/python ~/Mycodo/mycodo/mycodo_client.py --terminate```
 
 ## Flask (Frontend)
 
@@ -57,7 +57,7 @@ Follow these steps to start the web server in debug mode. Stop apache2 that's ru
 
 Start the web UI in debug mode:
 
-```sudo ~/Mycodo/env/python ~/Mycodo/mycodo/mycodo_flask/start_flask_ui.py --debug```
+```sudo ~/Mycodo/env/bin/python ~/Mycodo/mycodo/mycodo_flask/start_flask_ui.py --debug```
 
 The debug log will appear in the terminal. Now attempt to cause the error again, and a more verbose error message should be presented to you.
 
