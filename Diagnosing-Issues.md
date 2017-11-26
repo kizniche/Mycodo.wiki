@@ -57,7 +57,7 @@ Follow these steps to start the web server in debug mode. Stop apache2 that's ru
 
 Start the web UI in debug mode:
 
-```sudo ~/Mycodo/env/bin/python ~/Mycodo/mycodo/mycodo_flask/start_flask_ui.py --debug```
+```sudo ~/Mycodo/env/bin/python ~/Mycodo/mycodo/start_flask_ui.py --debug```
 
 The debug log will appear in the terminal. Now attempt to cause the error again, and a more verbose error message should be presented to you.
 
