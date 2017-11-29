@@ -8,11 +8,11 @@ Each language translation is contained in a messages.po file, and this file is a
 
 Create a messages.pot file from searching all files that contain translatable text.
 
-```pybabel extract -F babel.cfg -k lazy_gettext -o messages.pot .```
+```../env/bin/pybabel extract -F babel.cfg -k lazy_gettext -o messages.pot .```
 
 Create the translation for the new language (in this case it is 'es' for Spanish).
 
-```pybabel init -i messages.pot -d mycodo_flask/translations -l es```
+```../env/bin/pybabel init -i messages.pot -d mycodo_flask/translations -l es```
 
 There will now be the file 'messages.po' created in ~/Mycodo/mycodo/mycodo_flask/translations/es/LC_MESSAGES/messages.po. Edit this file (I used [poedit](https://poedit.net/)) by entering the translation to each English word or phrase, then save. 
 
@@ -29,7 +29,7 @@ LANGUAGES = {
 
 Then, compile the new translation.
 
-```pybabel compile -d mycodo_flask/translations```
+```../env/bin/pybabel compile -d mycodo_flask/translations```
 
 Finally, restart the web interface to test the display in Mycodo.
 
@@ -41,9 +41,9 @@ If you would like to rescan for new translatable texts and update a preexisting 
 
 ```
 cd ~/Mycodo/mycodo
-pybabel extract -F babel.cfg -k lazy_gettext -o messages.pot .
-pybabel update --ignore-obsolete -i messages.pot -d mycodo_flask/translations
-pybabel compile -d mycodo_flask/translations
+../env/bin/pybabel extract -F babel.cfg -k lazy_gettext -o messages.pot .
+../env/bin/pybabel update --ignore-obsolete -i messages.pot -d mycodo_flask/translations
+../env/bin/pybabel compile -d mycodo_flask/translations
 ```
 
 ## Reading
