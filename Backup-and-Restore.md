@@ -50,7 +50,7 @@ influxd backup -database mycodo_db <path-to-database-backup>
 ```bash
 service influxdb stop
 influxd restore -metadir /var/lib/influxdb/meta <path-to-metastore-backup>
-influxd restore -datadir /var/lib/influxdb/data <path-to-database-backup>
+influxd restore -database mycodo_db -datadir /var/lib/influxdb/data <path-to-database-backup>
 sudo chown -R influxdb:influxdb /var/lib/influxdb
 service influxdb start
 ```
