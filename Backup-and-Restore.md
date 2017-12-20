@@ -1,6 +1,6 @@
 ### Mycodo
 
-Mycodo can be backed up and restored from the web UI, under the Configure -> Backup/Restore page. However, if you cannot access this page or prefer to do it from the command line, you may do so with the following commands.
+Mycodo can be backed up and restored from the web UI, under the Configure -> Backup Restore page. However, if you cannot access this page or prefer to do it from the command line, you may do so with the following commands.
 
 #### Backup the currently installed Mycodo
 
@@ -36,7 +36,7 @@ sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/M
 
 ### InfluxDB
 
-An influxdb backup will save all the sensor, relay, and PID data.
+An influxdb backup will save all the measurement data. This, along with the Mycodo database, can be backed up and restored from the web UI at the More -> Export Import page. However, this can also be done from the command line with the commands below.
 
 #### Backup the influx databases
 
