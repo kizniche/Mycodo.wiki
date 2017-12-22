@@ -36,7 +36,7 @@ sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/M
 
 ### InfluxDB
 
-An influxdb backup will save all the measurement data. This, along with the Mycodo database, can be backed up and restored from the web UI at the More -> Export Import page. However, this can also be done from the command line with the commands below.
+An influxdb backup will save all the measurement data. This, along with the Mycodo database, can be backed up and restored from the web UI at the More -> Export Import page. However, this can also be done from the command line with the commands below. Note that restoring will override any data you currently have in the database (i.e. erase it).
 
 #### Backup the influx databases
 
