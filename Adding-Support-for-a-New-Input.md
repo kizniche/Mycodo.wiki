@@ -63,4 +63,4 @@ sudo service mycodoflask restart
 
 ### Notes
 
-I've made attempts to make adding new Inputs as simple as possible, however it may not be such an easy task, even for a simple input. Refer to the structure of the other inputs and settings to get an idea of how to modify your template appropriately. If you require further assistance with integrating a new Input, create a [New Issue](https://github.com/kizniche/Mycodo/issues/new) describing what you've attempted, the code you are trying to use, and where you are stuck.
+I've made attempts to make adding new Inputs as simple as possible, however it may not be such an easy task, even for a simple input. Refer to the structure of the other inputs and config.py settings to get an idea of how to modify your template appropriately. If you require further assistance with integrating a new Input, create a [New Issue](https://github.com/kizniche/Mycodo/issues/new) describing what you've attempted, the code you are trying to use, and where you are stuck.
