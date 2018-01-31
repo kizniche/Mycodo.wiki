@@ -1,5 +1,5 @@
 ### How to run all of the tests in test_endpoints.py
- - Attach your virutal environment
+ - Attach your virtual environment
 
 ```source ~/Mycodo/env/activate```
 
