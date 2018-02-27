@@ -1,4 +1,5 @@
 These are changes that currently can't be implemented without breaking functionality in the systems of some users, therefore these will be changes that will be incorporated into the next major version, 6.0. This version will not be able to be upgraded to from a previous version and any databases pre-6.0 will not be able to be imported.
 
+ - Add unique_id entries to SQL tables: lcd, lcd_data, conditional, conditional_data, graph (dashboard), method, method_data, role, timer, user
  - Remove multiplexer integration (this should be handled by the Linux kernel)
  - Rename SQL tables (sensor->input, relay->output, graph->dashboard, etc.)
