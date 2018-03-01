@@ -4,3 +4,4 @@ These are changes that currently can't be implemented without breaking functiona
  - Remove multiplexer integration (this should be handled by the Linux kernel)
  - Rename SQL tables (sensor->input, relay->output, graph->dashboard, etc.)
  - Make all PID output values (duration, duty cycle) positive (rather than negative), regardless if it's configured as a lowered condition by the PID.
+ - Allow the user to enable the display of lowering PID outputs as negative values on graphs.
