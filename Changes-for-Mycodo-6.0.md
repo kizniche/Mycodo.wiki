@@ -3,4 +3,4 @@ These are changes that currently can't be implemented without breaking functiona
  - Add unique_id entries to SQL tables: lcd, lcd_data, conditional, conditional_data, graph (dashboard), method, method_data, role, timer, user
  - Remove multiplexer integration (this should be handled by the Linux kernel)
  - Rename SQL tables (sensor->input, relay->output, graph->dashboard, etc.)
- - Make all PID output calues (duration, duty cycle) positive values, regardless if it's configured as a lowered condition by the PID.
+ - Make all PID output values (duration, duty cycle) positive (rather than negative), regardless if it's configured as a lowered condition by the PID.
