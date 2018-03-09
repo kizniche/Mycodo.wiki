@@ -2,6 +2,7 @@
 
 ## Contents
 
+* [How to Reset Your Admin User/Password](https://github.com/kizniche/Mycodo/wiki/How-to-Reset-Your-Admin-User-Password)
 * [Backup and Restore](https://github.com/kizniche/Mycodo/wiki/Backup-and-Restore)
 * [Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
 * [Adding Support for a New Input](https://github.com/kizniche/Mycodo/wiki/Adding-Support-for-a-New-Input)
