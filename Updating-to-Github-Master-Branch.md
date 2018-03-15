@@ -1,0 +1,27 @@
+This is not a recommended method for upgrading Mycodo. Only follow these instructions if you know what you're doing or you were instructed to do so by a Mycodo developer. Using this method has a very real chance of breaking your system.
+
+#### Edit ~/Mycodo/mycodo/config.py
+
+Change line 18 from:
+
+```
+FORCE_UPGRADE_MASTER = False
+```
+
+to:
+
+```
+FORCE_UPGRADE_MASTER = True
+```
+
+Then save your edit.
+
+#### Restart the Mycodo frontend
+
+```
+sudo service mycodoflask restart
+```
+
+#### Navigate to the update page (Config -> Update)
+
+You can now update mycodo to the latest commit on the Github master branch.
