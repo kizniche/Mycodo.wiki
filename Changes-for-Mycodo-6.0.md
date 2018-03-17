@@ -1,5 +1,7 @@
 These are changes that currently can't be implemented without breaking functionality in the systems of some users, therefore these will be changes that will be incorporated into the next major version, 6.0. This version will not be able to be upgraded to from a previous version and any databases pre-6.0 will not be able to be imported.
 
+## Breaking changes (requires major version change)
+
  - Add unique_id entries to SQL tables: lcd, lcd_data, conditional, conditional_data, graph (dashboard), method, method_data, role, timer, user
  - Change method table relay_id from Integer to Text (and change page loop to choices_output and ID)
  - Remove multiplexer integration (this should be handled by the Linux kernel)
@@ -7,3 +9,7 @@ These are changes that currently can't be implemented without breaking functiona
  - Make all PID output values (duration, duty cycle) positive (rather than negative), regardless if it's configured as a lowered condition by the PID.
  - Allow the user to enable the display of lowering PID outputs as negative values on graphs.
  - Move from Bootstrap 3 to 4
+
+## Non-Breaking Changes
+
+ - Allow multiple ADC measurements per ADC Input
