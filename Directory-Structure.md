@@ -22,13 +22,15 @@ Mycodo/
 ├── mycodo
 │   ├── config.py - Global configuration file
 │   ├── controller_conditional.py - Conditional controller class
+│   ├── controller_input.py - Input controller class
 │   ├── controller_lcd.py - LCD controller class
 │   ├── controller_math.py - Math controller class
+│   ├── controller_output.py - Output controller class
 │   ├── controller_pid.py - PID controller class
-│   ├── controller_output.py - Output controller class
-│   ├── controller_input.py - Input controller class
 │   ├── controller_timer.py - Timer controller class
-│   ├── daemonutils.py - Various functions to assist mycodo_daemon.py
+│   ├── mycodo_client.py - Communicates with the running daemon
+│   ├── mycodo_daemon.py - Mycodo daemon (core of the system)
+│   ├── start_flask_ui.py - Flask startup script
 │   ├── databases - SQL database manipulation framework (SQLAlchemy)
 │   │   └── ...
 │   ├── devices - Python modules for devices (such as I2C multiplexer)
@@ -44,17 +46,16 @@ Mycodo/
 │   │   ├── admin_routes.py - Admin page routes
 │   │   ├── authentication_routes.py - Authentication routes
 │   │   ├── forms - Wtform classes
-│   │   ├── general_routes.py - General routes
-│   │   ├── method_routes.py - Method routes
-│   │   ├── page_routes.py - General page routes
-│   │   ├── settings_routes.py - Settings page routes
+│   │   ├── routes_admin.py - Admin routes
+│   │   ├── routes_calibration.py - Sensor calibration and setup routes
+│   │   ├── routes_general.py - General routes
+│   │   ├── routes_method.py - Method routes
+│   │   ├── routes_page.py - General page routes
+│   │   ├── routes_settings.py - Settings page routes
 │   │   ├── ssl_certs - Location of HTTP SSL certificates
 │   │   ├── static - Static files reside (images, css, js, etc.)
 │   │   ├── templates - Flask page templates
 │   │   └── translations - Language translations
-│   ├── mycodo_client.py - Communicates with the running daemon
-│   ├── mycodo_daemon.py - Mycodo daemon (core of the system)
-│   ├── start_flask_ui.py - Flask startup script
 │   ├── scripts - Miscellaneous helper scripts and functions
 │   │   ├── mycodo_wrapper.c - Source to binary that's setuid, for upgrades 
 │   │   ├── upgrade_commands.sh - Upgrade commands
