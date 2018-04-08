@@ -28,12 +28,6 @@ Below is a collection of various screenshots that showcase some of Mycodo's feat
 
 ---
 
-[![Mycodo](http://kylegabriel.com/projects/wp-content/uploads/sites/3/2016/05/Mycodo-3.6.0-tango-Graph-2016-05-21-11-15-26.png)](http://kylegabriel.com/projects/)
-
-*Regulating Temperature*
-
----
-
 ![Live Page](http://kylegabriel.com/projects/wp-content/uploads/sites/3/2017/03/screenshot-192.168.0.7-2017-03-01-18-17-14-live.png)
 
 *Live Data*
