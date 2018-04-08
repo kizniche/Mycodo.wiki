@@ -3,6 +3,7 @@ These are changes that currently can't be implemented without breaking functiona
 ## Breaking changes (requires major version change)
 
  - Add unique_id entries to SQL tables: lcd, lcd_data, conditional, conditional_data, graph (dashboard), method, method_data, role, timer, user
+ - Change controllers (e.g. PID) to using unique_id rather than id
  - Change method table relay_id from Integer to Text (and change page loop to choices_output and ID)
  - Remove multiplexer integration (this should be handled by the Linux kernel)
  - Rename SQL tables (sensor->input, relay->output, graph->dashboard, etc.)
