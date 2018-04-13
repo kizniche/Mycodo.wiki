@@ -9,4 +9,4 @@ These are changes that currently can't be implemented without breaking functiona
 - [X] Remove multiplexer integration (this should be handled by the Linux kernel).
 - [X] Rename SQL tables (sensor->input, relay->output, graph->dashboard, etc.).
 - [X] Allow the user to enable the display of lowering PID outputs as negative values on graphs.
-- [ ] Use actual values for Solid Gauge stops ([#434](https://github.com/kizniche/mycodo/issues/434)).
+- [X] Use actual values for Solid Gauge stops ([#434](https://github.com/kizniche/mycodo/issues/434)).
