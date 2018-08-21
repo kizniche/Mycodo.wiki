@@ -33,7 +33,7 @@ Then, compile the new translation.
 
 Finally, restart the web interface to test the display in Mycodo.
 
-```sudo /etc/init.d/apache2 restart```
+```sudo service mycodoflask restart```
 
 ## Update a Preexisting Translation
 
