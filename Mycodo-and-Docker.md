@@ -36,11 +36,11 @@ Once it's built and running, you can navigate to https://127.0.0.1/ to access th
 
 ### Stop containers
 
-docker-compose down
+```docker-compose down```
 
 ### Start containers again
 
-docker-compose up -d
+```docker-compose up -d```
 
 ### Stop containers, delete containers and volumes
 
