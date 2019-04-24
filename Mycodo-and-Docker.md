@@ -23,7 +23,7 @@ sudo /bin/bash ./mycodo.sh install-dependencies
 Add your user to the docker group so you can run without root privileges (replacing USER with your user):
 
 ```
-sudo usermod -aG docker USER
+sudo usermod -aG docker $USER
 ```
 
 Log out and back in for the changes to take affect, then build:
