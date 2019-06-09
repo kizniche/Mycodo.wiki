@@ -2,7 +2,7 @@ This is not a recommended method for upgrading Mycodo. Only follow these instruc
 
 #### Edit ~/Mycodo/mycodo/config.py
 
-Change line 18 from:
+Change this line near the top of the file:
 
 ```
 FORCE_UPGRADE_MASTER = False
