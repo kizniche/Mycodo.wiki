@@ -22,6 +22,6 @@ Then save your edit.
 sudo service mycodoflask restart
 ```
 
-#### Navigate to the update page (Config -> Update)
+#### Navigate to the update page (Config -> Upgrade)
 
-You can now update mycodo to the latest commit on the Github master branch.
+You can now upgrade Mycodo to the latest commit on the Github master branch.
