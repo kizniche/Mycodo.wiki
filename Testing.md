@@ -10,7 +10,7 @@
  - call pytest through the python command using the ```-m``` flag to set the correct python path (which avoids import errors)
 
 ```
-../env/bin/python -m pytest tests/software_tests/test_mycodo_flask/test_endpoints.py
+../env/bin/python -m pytest -s tests/software_tests/test_mycodo_flask/test_endpoints.py
 
 ============================== test session starts ==============================
 platform darwin -- Python 2.7.11, pytest-3.0.3, py-1.4.31, pluggy-0.4.0
@@ -29,7 +29,7 @@ tests/software_tests/test_mycodo_flask/test_endpoints.py .......
  - Move into the ```Mycodo/mycodo``` directory with your virtual environment attached
  - Just like the previous command, we call pytest using the ```python -m``` command, but this time we use pytest's ```-k``` flag to only run tests that match an expression.  In this case, let's run the  ```test_user_can_login``` function.
 ```bash
-../env/bin/python -m pytest tests/software_tests/test_mycodo_flask/test_endpoints.py -k test_user_can_login
+../env/bin/python -m pytest -s tests/software_tests/test_mycodo_flask/test_endpoints.py -k test_user_can_login
 
 ============================== test session starts ==============================
 platform darwin -- Python 2.7.11, pytest-3.0.3, py-1.4.31, pluggy-0.4.0
