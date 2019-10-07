@@ -6,4 +6,4 @@ In Mycodo, add a Linux Command Input and in the command field, type out the full
 
 ### Create Your Own Input Module
 
-See [Create Your Own Input Module](https://github.com/kizniche/Mycodo/blob/master/mycodo-manual.rst#create-your-own-input-module) section from the manual.
+See [Create Your Own Input Module](https://github.com/kizniche/Mycodo/blob/master/mycodo-manual.rst#custom-inputs) section from the manual.
