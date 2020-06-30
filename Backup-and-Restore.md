@@ -1,14 +1,16 @@
 ### Mycodo
 
-Mycodo can be backed up and restored from the web UI, under the Configure -> Backup Restore page. However, if you cannot access this page or prefer to do it from the command line, you may do so with the following commands.
+Mycodo can be backed up and restored from the web UI, under the Configure -> Backup Restore page. This is the preferred method for backing up and restoring Mycodo settings and measurement data.
 
-#### Backup the currently installed Mycodo
+However, if you cannot access this page or prefer to do it from the command line, the following sections will show you how.
+
+#### Full Mycodo Backup (install directory and settings, no measurements)
 
 ```bash
 sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-create
 ```
 
-#### Restore a previously backed-up Mycodo
+#### Restore a Full Mycodo Backup
 
 ```bash
 sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore <restore_backup>
@@ -34,23 +36,33 @@ The full restore command to select the earlier version from this example would b
 sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/Mycodo-backups/Mycodo-backup-2017-07-06_19-04-27-5.0.41
 ```
 
-### InfluxDB
-
-An influxdb backup will save all the measurement data. This, along with the Mycodo database, can be backed up and restored from the web UI at the More -> Export Import page. However, this can also be done from the command line with the commands below. Note that restoring will override any data you currently have in the database (i.e. erase it).
-
-#### Backup the influx databases
+#### InfluxDB Database Backup (measurements)
 
 ```bash
-influxd backup <path-to-metastore-backup>
-influxd backup -database mycodo_db <path-to-database-backup>
+/usr/bin/influxd backup -database mycodo_db -portable <path to save backup>
 ```
 
-#### Restore the influx databases
+#### Restore the InfluxDB Database Backup
+
+If you are restoring the mycodo influxdb database on a system that has not yet had Mycodo installed but influxdb is installed, you can merely execute the following command.
 
 ```bash
-service influxdb stop
-influxd restore -metadir /var/lib/influxdb/meta <path-to-metastore-backup>
-influxd restore -database mycodo_db -datadir /var/lib/influxdb/data <path-to-database-backup>
-sudo chown -R influxdb:influxdb /var/lib/influxdb
-service influxdb start
+/usr/bin/influxd restore -portable -newdb mycodo_db <path to influxdb backup>
+```
+
+However, a more likely scenario is you already have Mycodo installed, and in this case, you already have an influxdb database named mycodo_db that you cannot just "add" new data to by executing the restore command. You will need to restore your backed up data to a temporary database, copy the measurements from the temporary database to the mycodo database, then delete the temporary database.
+
+First, restore the backed up data to a temporary database,
+
+```bash
+/usr/bin/influxd restore -portable -db mycodo_db -newdb mycodo_db_bak <path to influxdb backup>
+```
+
+Next, copy the measurements and delete the temporary database. This may take a while if there's a lot of data.
+
+```bash
+/usr/bin/influxd
+> USE mycodo_db_bak
+> SELECT * INTO mycodo_db..:MEASUREMENT FROM /.*/ GROUP BY *
+> DROP DATABASE mycodo_db_bak
 ```
