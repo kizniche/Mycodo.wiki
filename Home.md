@@ -14,5 +14,6 @@
 * [Backup and Restore](https://github.com/kizniche/Mycodo/wiki/Backup-and-Restore)
 * [Updating to Github Master Branch](https://github.com/kizniche/Mycodo/wiki/Updating-to-Github-Master-Branch)
 * [Fix Database Version Mismatch Issue](https://github.com/kizniche/Mycodo/wiki/Fix-Database-Version-Mismatch-Issue)
+* [Delete Specific Measurements from InfluxDB](https://github.com/kizniche/Mycodo/wiki/Delete-Specific-Measurements-from-InfluxDB)
 * [Deleting and Recreating the InfluxDB](https://github.com/kizniche/Mycodo/wiki/Deleting-and-Recreating-the-InfluxDB)
 * [Testing](https://github.com/kizniche/Mycodo/wiki/Testing)
