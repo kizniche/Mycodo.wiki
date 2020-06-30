@@ -1,14 +1,18 @@
 # Mycodo Wiki
 
-## Contents
+## General
+
+* [Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
+* [Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
+* [Mycodo and Docker](https://github.com/kizniche/Mycodo/wiki/Mycodo-and-Docker)
+* [Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
+* [TODO](https://github.com/kizniche/Mycodo/wiki/TODO)
+
+## Advanced Use
 
 * [How to Reset Your Admin User/Password](https://github.com/kizniche/Mycodo/wiki/How-to-Reset-Your-Admin-User-Password)
 * [Backup and Restore](https://github.com/kizniche/Mycodo/wiki/Backup-and-Restore)
-* [Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
-* [Adding Support for a New Input](https://github.com/kizniche/Mycodo/wiki/Adding-Support-for-a-New-Input)
-* [Directory Structure](https://github.com/kizniche/Mycodo/wiki/Directory-Structure)
-* [Preserving Custom Code](https://github.com/kizniche/Mycodo/wiki/Preserving-Custom-Code)
-* [Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
+* [Updating to Github Master Branch](https://github.com/kizniche/Mycodo/wiki/Updating-to-Github-Master-Branch)
+* [Fix Database Version Mismatch Issue](https://github.com/kizniche/Mycodo/wiki/Fix-Database-Version-Mismatch-Issue)
+* [Deleting and Recreating the InfluxDB](https://github.com/kizniche/Mycodo/wiki/Deleting-and-Recreating-the-InfluxDB)
 * [Testing](https://github.com/kizniche/Mycodo/wiki/Testing)
-* [TODO](https://github.com/kizniche/Mycodo/wiki/TODO)
-* [Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
