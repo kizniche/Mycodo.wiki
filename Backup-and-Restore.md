@@ -39,7 +39,7 @@ sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/M
 #### InfluxDB Database Backup (measurements)
 
 ```bash
-/usr/bin/influxd backup -database mycodo_db -portable <path to save backup>
+influxd backup -database mycodo_db -portable <path to save backup>
 ```
 
 #### Restore the InfluxDB Database Backup
@@ -47,7 +47,7 @@ sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/M
 If you are restoring the mycodo influxdb database on a system that has not yet had Mycodo installed but influxdb is installed, you can merely execute the following command.
 
 ```bash
-/usr/bin/influxd restore -portable -newdb mycodo_db <path to influxdb backup>
+influxd restore -portable -newdb mycodo_db <path to influxdb backup>
 ```
 
 However, a more likely scenario is you already have Mycodo installed, and in this case, you already have an influxdb database named mycodo_db that you cannot just "add" new data to by executing the restore command. You will need to restore your backed up data to a temporary database, copy the measurements from the temporary database to the mycodo database, then delete the temporary database.
@@ -55,13 +55,13 @@ However, a more likely scenario is you already have Mycodo installed, and in thi
 First, restore the backed up data to a temporary database.
 
 ```bash
-/usr/bin/influxd restore -portable -db mycodo_db -newdb mycodo_db_bak <path to influxdb backup>
+influxd restore -portable -db mycodo_db -newdb mycodo_db_bak <path to influxdb backup>
 ```
 
 Next, copy the measurements and delete the temporary database. This may take a while if there's a lot of data.
 
 ```bash
-/usr/bin/influxd
+influx
 > USE mycodo_db_bak
 > SELECT * INTO mycodo_db..:MEASUREMENT FROM /.*/ GROUP BY *
 > DROP DATABASE mycodo_db_bak
