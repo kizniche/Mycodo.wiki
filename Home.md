@@ -1,6 +1,6 @@
 # Mycodo Wiki
 
-The majority of questions and issues can be resolved by referring to the [Mycodo Manual](https://github.com/kizniche/Mycodo/blob/master/mycodo-manual.rst) ([PDF](https://kizniche.github.io/Mycodo/mycodo-manual.pdf), [HTML](https://kizniche.github.io/Mycodo/mycodo-manual.html), [TEXT](https://kizniche.github.io/Mycodo/mycodo-manual.txt>)). However, some documentation has been left out of the manual for various reasons and can be found here.
+The majority of questions and issues can be resolved by referring to the [Mycodo Manual](https://github.com/kizniche/Mycodo/blob/master/mycodo-manual.rst) ([PDF](https://kizniche.github.io/Mycodo/mycodo-manual.pdf), [HTML](https://kizniche.github.io/Mycodo/mycodo-manual.html), [TEXT](https://kizniche.github.io/Mycodo/mycodo-manual.txt)). However, some documentation has been left out of the manual for various reasons and can be found here.
 
 ## General
 
