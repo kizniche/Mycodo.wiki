@@ -52,7 +52,7 @@ If you are restoring the mycodo influxdb database on a system that has not yet h
 
 However, a more likely scenario is you already have Mycodo installed, and in this case, you already have an influxdb database named mycodo_db that you cannot just "add" new data to by executing the restore command. You will need to restore your backed up data to a temporary database, copy the measurements from the temporary database to the mycodo database, then delete the temporary database.
 
-First, restore the backed up data to a temporary database,
+First, restore the backed up data to a temporary database.
 
 ```bash
 /usr/bin/influxd restore -portable -db mycodo_db -newdb mycodo_db_bak <path to influxdb backup>
