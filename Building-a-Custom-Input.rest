@@ -137,6 +137,9 @@ The ``InputModule`` class contains all the functions to query measurements from 
 
             self.sensor = None
 
+            if not testing:
+                self.initialize_input()
+
         def initialize_input(self):
             """ Initialize the MCP9808 sensor class """
             from Adafruit_MCP9808 import MCP9808
@@ -168,7 +171,7 @@ Function: __init__()
 Function: initialize_input()
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``initialize_input()`` is executed following initialization of the abstract base class. This is where our dependency library or libraries (if there are any) are typically imported and any classes initialized. In the above example code, we create an instance of the class ``MCP9808`` and assign this object to the variable ``self.sensor``. We initialize the class with the ``I2C address`` (input_dev.i2c_location) and ``I2C bus`` (input_dev.i2c_bus) parameters from input_dev, which is our database entry for this particular Input. The MCP9808 library also requires ``begin()`` to be called to properly initialize the library/sensor prior to querying the sensor for measurements.
+``initialize_input()`` is executed following initialization. This is where our dependency library or libraries (if there are any) are typically imported and any classes initialized. In the above example code, we create an instance of the class ``MCP9808`` and assign this object to the variable ``self.sensor``. We initialize the class with the ``I2C address`` (input_dev.i2c_location) and ``I2C bus`` (input_dev.i2c_bus) parameters from input_dev, which is our database entry for this particular Input. The MCP9808 library also requires ``begin()`` to be called to properly initialize the library/sensor prior to querying the sensor for measurements.
 
 Function: get_measurement()
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
