@@ -6,7 +6,7 @@
 Introduction
 ============
 
-Although there are many built-in Inputs in Mycodo to choose from, this is nowhere near how many sensors exist or cover all potential Input uses that may be desired. This is why the Input module import system has been implemented in Mycodo, which allows new Inputs to be created within a single file and imported into Mycodo and used natively within the system.
+Although there are many built-in Inputs in Mycodo to choose from, this is nowhere near how many sensors exist or cover all potential Input uses that may be desired. This is why the Input module import system has been implemented in Mycodo, which allows new Inputs to be created within a single file and imported into Mycodo and used natively within the system. An Input module can be imported into Mycodo on the ``Configure -> Input`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
 
 Resources
 =========
@@ -181,11 +181,107 @@ Function: get_measurement()
 
 Next we have the ``get_measurement()`` function. This is called every ``Period`` to acquire a measurement from the sensor and store it in the measurement database. This function contains the code to query the sensor itself and the function to store the measurement that was obtained.
 
+value_set(channel, value, timestamp=None)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This sets the value in the template measurements dictionary that will be used to store the measurements in the measurements database. Only the measurements set in this way are stored in the measurements database following the return of the get_measurements() function. An optional ``timestamp`` may be provided as a datetime object in UTC time.
+
 In the above code, we begin with ``self.return_dict = copy.deepcopy(measurements_dict)`` that creates a blank template of our measurement dictionary. Next, we check if ``self.sensor`` is still None or if it was successfully set up in ``initialize_input()``. Next, ``self.sensor.readTempC()`` is used to return a temperature measurement, and is passed as a parameter within ``self.value_set(0, self.sensor.readTempC())`` in order to store this measurement to our newly-created measurement template dictionary under the key 0 (which is our temperature measurement in ``measurements_dict``). If we desired to store additional measurements, such as humidity, under key 1 of our template, we would call ``self.value_set(1, humidity_value)``, where humidity_value is a float value representing the humidity. Last, we ``return self.return_dict`` to indicate all measurements were successfully obtained and the Input module should save the measurements that were stored in the template to the measurements database.
 
 Additional Input Module Components
 ----------------------------------
 
-To be completed
+Abstract Base Class Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-An Input module such as this can be imported into Mycodo on the ``Configure -> Input`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
+These are functions contained in the abstract base class AbstractInput of [base_input.py](https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py). These may be used within any Input module that inherits these functions.
+
+is_enabled(channel)
+^^^^^^^^^^^^^^^^^^^
+
+Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
+
+Returns: True if measurement channel enabled, False if measurement channel disabled.
+
+This function allows users to determine which measurements the user has configured to be stored in the measurement database. This function is called in value_set() to determine if the measurement should be added to the database.
+
+value_get(channel)
+^^^^^^^^^^^^^^^^^^
+
+Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
+
+Returns: The value stored with value_set() since get_measurement() was first called.
+
+This function is useful for referencing previously-acquired measurements without having to explicitly declare variables to hold the measurements. For example, a temperature and humidity sensor will acquire the measurements temperature and humidity, but dew point can also be calculated from these two measurements. In the below code, we check whether each measurement is enabled, then use value_set() to store the measurement. Then, we check if measurements 0, 1, and 2 are all enabled, we calculate the dew point with calculate_dewpoint() and set measurement 3.
+
+.. code:: python
+
+    if self.is_enabled(0):
+        self.value_set(0, self.read_temperature())
+
+    if self.is_enabled(1):
+        self.value_set(1, self.read_humidity())
+
+     if self.is_enabled(2) and self.is_enabled(0) and self.is_enabled(1):
+        self.value_set(2, calculate_dewpoint(self.value_get(0), self.value_get(1)))
+
+filter_average(name, init_max=0, measurement=None)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parameter name: string, a dictionary key to store measurements
+
+Parameter init_max: integer, function must first be called with this, sets how many measurements to store/average.
+
+Parameter measurement: integer/float, the measurement to store in a rolling list to average.
+
+Returns: An average of past-stored measurements.
+
+This function is used to average measurements. This is useful for smoothing out noisy signals such as from analog-to-digital converters. For instance, you can first call ``filter_average("light", init_max=20)`` in ``initialize_input()`` prior to storing several values.
+
+.. code:: python
+
+    light_average = None
+    for _ in range(20):
+        light_average = self.filter_average("light", measurement=self.sensor.get_light())
+
+    self.value_set(0, light_average)
+
+You could also merely perform a rolling average of several past measurements rather than performing multiple measurements per Input ``Period``.
+
+.. code:: python
+
+    self.value_set(0, self.filter_average("light", measurement=self.sensor.get_light()))
+
+lock_acquire(lockfile, timeout)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parameter lockfile: string, the full path to the lock file to be created.
+
+Parameter timeout: integer, the timeout period for acquiring a lock.
+
+Returns: None
+
+This is a non-blocking locking method for gaining access to shared resources, such as devices, files, sensors, or anything else. An example if it's use if below. Notice ``self.locked[lockfile]`` is used to verify whether a lock has been obtained or not.
+
+.. code:: python
+
+    self.lock_acquire("/var/lock/lockfile", timeout=10)
+    if self.locked["/var/lock/lockfile"]:
+        try:
+            # Code to run while we have a lock
+        finally:
+            self.lock_release("/var/lock/lockfile")
+
+lock_release(lockfile)
+^^^^^^^^^^^^^^^^^^^^^^
+
+Parameter lockfile: string, the full path to the lock file.
+
+Returns: None
+
+Releases a lock and forces the deletion of the lockfile.
+
+is_acquiring_measurement()
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This function can be used to determine if an Input is currently acquiring a measurement by returning the value of ``self.acquiring_measurement``. This entails ``self.acquiring_measurement`` is set to True prior to measurement acquisition and set to False following it.
