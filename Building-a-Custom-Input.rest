@@ -181,8 +181,8 @@ Function: get_measurement()
 
 Next we have the ``get_measurement()`` function. This is called every ``Period`` to acquire a measurement from the sensor and store it in the measurement database. This function contains the code to query the sensor itself and the function to store the measurement that was obtained.
 
-value_set(channel, value, timestamp=None)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Function: value_set(channel, value, timestamp=None)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This sets the value in the template measurements dictionary that will be used to store the measurements in the measurements database. Only the measurements set in this way are stored in the measurements database following the return of the get_measurements() function. An optional ``timestamp`` may be provided as a datetime object in UTC time.
 
@@ -196,8 +196,8 @@ Abstract Base Class Functions
 
 These are functions contained in the abstract base class AbstractInput of [base_input.py](https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py). These may be used within any Input module that inherits these functions.
 
-is_enabled(channel)
-^^^^^^^^^^^^^^^^^^^
+Function: is_enabled(channel)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
 
@@ -205,8 +205,8 @@ Returns: True if measurement channel enabled, False if measurement channel disab
 
 This function allows users to determine which measurements the user has configured to be stored in the measurement database. This function is called in value_set() to determine if the measurement should be added to the database.
 
-value_get(channel)
-^^^^^^^^^^^^^^^^^^
+Function: value_get(channel)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
 
@@ -225,8 +225,8 @@ This function is useful for referencing previously-acquired measurements without
      if self.is_enabled(2) and self.is_enabled(0) and self.is_enabled(1):
         self.value_set(2, calculate_dewpoint(self.value_get(0), self.value_get(1)))
 
-filter_average(name, init_max=0, measurement=None)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Function: filter_average(name, init_max=0, measurement=None)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Parameter name: string, a dictionary key to store measurements
 
@@ -252,8 +252,8 @@ You could also merely perform a rolling average of several past measurements rat
 
     self.value_set(0, self.filter_average("light", measurement=self.sensor.get_light()))
 
-lock_acquire(lockfile, timeout)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Function: lock_acquire(lockfile, timeout)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Parameter lockfile: string, the full path to the lock file to be created.
 
@@ -272,8 +272,8 @@ This is a non-blocking locking method for gaining access to shared resources, su
         finally:
             self.lock_release("/var/lock/lockfile")
 
-lock_release(lockfile)
-^^^^^^^^^^^^^^^^^^^^^^
+Function: lock_release(lockfile)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Parameter lockfile: string, the full path to the lock file.
 
@@ -281,7 +281,7 @@ Returns: None
 
 Releases a lock and forces the deletion of the lockfile.
 
-is_acquiring_measurement()
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+Function: is_acquiring_measurement()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This function can be used to determine if an Input is currently acquiring a measurement by returning the value of ``self.acquiring_measurement``. This entails ``self.acquiring_measurement`` is set to True prior to measurement acquisition and set to False following it.
