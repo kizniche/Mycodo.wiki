@@ -123,6 +123,22 @@ options_enabled, options_disabled
 
 Next is ``options_enabled`` and ``options_disabled``, which determine which Input options appear on the web interface with other Input options. Since we want to be able to set the I2C location (address and bus), we enable this to allow the option fields ``I2C Address`` and ``I2C Bus`` to appear as options the user can set. Additionally, the ``Period (seconds)`` and ``Pre Output`` options are enabled to allow them to be used with the Input as well. ``interface`` is disabled, meaning it will be visible with the other options, but it will be disabled and unable to be edited, allowing it to only indicate what interface has been selected for the Input.
 
+The following table shows for each interface enabled, what needs to be included in ``options_enabled``, how to set default options, as well as the variables that are available within the module.
+
++------------+------------------+-----------------------------------+-------------------------------+
+| Interfaces | options_enabled  | INPUT_INFORMATION default options | variables                     |
++============+==================+===================================+===============================+
+| I2C        | i2c_location     | 'i2c_location': ['0x64', '0x65'], | self.input_dev.i2c_address,   |
+|            |                  | 'i2c_address_editable': True      | self.input_dev.i2c_bus        |
++------------+------------------+-----------------------------------+-------------------------------+
+| UART       | uart_location    | 'uart_location': '/dev/ttyAMA0',  | self.input_dev.uart_location, |
+|            |                  | 'uart_baud_rate': 9600            | self.input_dev.baud_rate      |
++------------+------------------+-----------------------------------+-------------------------------+
+| FTDI       | ftdi_location    | 'ftdi_location': '/dev/ttyUSB0'   | self.input_dev.ftdi_location  |
++------------+------------------+-----------------------------------+-------------------------------+
+| 1WIRE      | location         |                                   | self.input_dev.location       |
++------------+------------------+-----------------------------------+-------------------------------+
+
 There are other options that can be used within ``INPUT_INFORMATION``. Refer to the other Input and example modules to see how they can be used.
 
 Class: InputModule
@@ -190,6 +206,134 @@ In the above code, we begin with ``self.return_dict = copy.deepcopy(measurements
 
 Additional Input Module Components
 ----------------------------------
+
+Custom Options
+~~~~~~~~~~~~~~
+
+Beyond the ability to configure how to communicate with the Input device (e.g. I2C address, I2C Bus, UART device, UART baud rate, FTDI device, 1-Wire address), you can create your own options that will be presented for the user to configure and be available to use within the Input module as variables. Below are examples of the various types.
+
+.. code:: python
+
+    def constraints_pass_positive_value(mod_input, value):
+        """Check if the user input is acceptable"""
+        errors = []
+        all_passed = True
+        if value <= 0:  # Ensure value is positive
+            all_passed = False
+            errors.append("Must be a positive value")
+        return all_passed, errors, mod_input
+
+    INPUT_INFORMATION = {
+        # Custom options that can be set by the user in the web interface.
+        'custom_options_message': 'This is a message displayed for custom options.',
+        'custom_options': [
+            {
+                'id': 'variable_boolean',
+                'type': 'bool',
+                'default_value': True,
+                'name': 'Checkbox',
+                'phrase': 'Description of the checkbox option'
+            },
+            {
+                'id': 'variable_integer',
+                'type': 'integer',
+                'default_value': 10,
+                'constraints_pass': constraints_pass_positive_value,
+                'name': 'Integer Value',
+                'phrase': 'Description of the integer option'
+            },
+            {
+                'id': 'variable_float',
+                'type': 'float',
+                'default_value': 5.2,
+                'constraints_pass': constraints_pass_positive_value,
+                'name': 'Float Value',
+                'phrase': 'Description of the float option'
+            },
+            {  # This starts a new line for the next options
+                'type': 'new_line'
+            },
+            {  # This message will be displayed after the new line
+                'type': 'message',
+                'default_value': 'Another message between options',
+            },
+            {
+                'id': 'variable_select_dropdown',
+                'type': 'select',
+                'default_value': '2',
+                'options_select': [
+                    ('1', 'Selection One'),
+                    ('2', 'Selection Two'),
+                    ('3', 'Selection Three'),
+                    ('5', 'Selection Four'),
+                ],
+                'constraints_pass': constraints_pass_measure_range,
+                'name': 'Select Options',
+                'phrase': 'Description of the selection option'
+            },
+            {
+                'id': 'variable_select_device',
+                'type': 'select_device',
+                'default_value': '',
+                'options_select': [
+                    'Output',
+                ],
+                'name': 'Select Device',
+                'phrase': 'Description of the device selection'
+            },
+            {
+                'id': 'variable_select_measurement',
+                'type': 'select_measurement',
+                'default_value': '',
+                'options_select': [
+                    'Input',
+                    'Math'
+                ],
+                'name': 'Select Measurement',
+                'phrase': 'Description of the measurement selection'
+            }
+        ]
+    }
+
+    class InputModule(AbstractInput):
+        def __init__(self, input_dev, testing=False):
+            super(InputModule, self).__init__(input_dev, testing=testing, name=__name__)
+
+            # Initialize custom option variables to None
+            self.variable_boolean = None
+            self.variable_integer = None
+            self.variable_float = None
+            self.variable_select_dropdown = None
+            self.variable_select_device_id = None
+            self.variable_select_measurement_device_id = None
+            self.variable_select_measurement_measurement_id = None
+
+            # Set custom option variables to defaults or user-set values
+            self.setup_custom_options(INPUT_INFORMATION['custom_options'], input_dev)
+
+            self.logger.info("Variable values: {}, {}, {}, {}, {}, {}, {}".format(
+                self.variable_boolean,
+                self.variable_integer,
+                self.variable_float,
+                self.variable_select_dropdown,
+                self.variable_select_device_id,
+                self.variable_select_measurement_device_id,
+                self.variable_select_measurement_measurement_id))
+
+            self.logger.debug("Turning Output with ID {} ON".format(self.variable_select_device_id))
+            from mycodo.mycodo_client import DaemonControl
+            self.control = DaemonControl()
+            self.control.output_on(self.variable_select_device_id)
+
+            last_measurement = self.get_last_measurement(
+                self.variable_select_measurement_device_id,
+                self.variable_select_measurement_measurement_id,
+                max_age=3600)
+            self.logger.debug("Last measurement in the past 3600 seconds: {}".format(last_measurement))
+
+In the above code, there are options set in ``custom_options`` for the user to be able to set a boolean value, set an integer value, set a float value, select text from a dropdown, select an output device from a dropdown, and select a specific measurement of an Input or Math controller from a dropdown. There's also the ability to add a message at the top of these options or in between options, as well as create a new line.
+
+When we get to ``__init__``, we see we must first set variables with the same name as the option ``id`` to None. The only exception is the device and measurements selection options. The device option variable name must have "_id" appended to the end and the measurement option becomes two variables, one with "_device_id" appended to the end and the other with "_measurement_id" appended to the end. These correspond to either the device ID itself (Input, Outputs, PID, etc.) or the measurement ID (such as the ID of channel 0 of an Input, representing temperature). Following setting these variables to None, we execute ``self.setup_custom_options()``, which sets them to the values the user configured in the web interface. Following this, we have a log line that will print the values of all the variables. Next we demonstrate how to use the output device variable to turn the output on. And last we demonstrate how to use the measurement variables to retrieve and print the last stored value of the selected measurement.
 
 Abstract Base Class Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
