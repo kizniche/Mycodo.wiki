@@ -400,9 +400,7 @@ Function: lock_acquire(lockfile, timeout)
 - Parameter timeout: integer, the timeout period for acquiring a lock.
 - Returns: True if successfully locked, False if not successfully locked
 
-Returns: None
-
-This is a non-blocking locking method for gaining access to shared resources, such as devices, files, sensors, or anything else. An example if it's use if below. Notice ``self.locked[lockfile]`` is used to verify whether a lock has been obtained or not.
+This is a locking method for gaining access to shared resources, such as devices, files, sensors, or anything else. An example if it's use is below.
 
 .. code:: python
 
