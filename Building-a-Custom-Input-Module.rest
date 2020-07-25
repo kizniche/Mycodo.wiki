@@ -320,7 +320,8 @@ Beyond the ability to configure how to communicate with the Input device (e.g. I
                 self.variable_select_measurement_device_id,
                 self.variable_select_measurement_measurement_id))
 
-            self.logger.debug("Turning Output with ID {} ON".format(self.variable_select_device_id))
+            self.logger.debug("Turning Output with ID {} ON".format(
+                self.variable_select_device_id))
             from mycodo.mycodo_client import DaemonControl
             self.control = DaemonControl()
             self.control.output_on(self.variable_select_device_id)
@@ -329,7 +330,8 @@ Beyond the ability to configure how to communicate with the Input device (e.g. I
                 self.variable_select_measurement_device_id,
                 self.variable_select_measurement_measurement_id,
                 max_age=3600)
-            self.logger.debug("Last measurement in the past 3600 seconds: {}".format(last_measurement))
+            self.logger.debug("Last measurement (past 3600 seconds): {}".format(
+                last_measurement))
 
 In the above code, there are options set in ``custom_options`` for the user to be able to set a boolean value, set an integer value, set a float value, select text from a dropdown, select an output device from a dropdown, and select a specific measurement of an Input or Math controller from a dropdown. There's also the ability to add a message at the top of these options or in between options, as well as create a new line.
 
