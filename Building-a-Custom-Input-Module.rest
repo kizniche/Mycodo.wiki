@@ -199,18 +199,16 @@ These are functions contained in the abstract base class AbstractInput of [base_
 Function: is_enabled(channel)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
-
-Returns: True if measurement channel enabled, False if measurement channel disabled.
+- Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
+- Returns: True if measurement channel enabled, False if measurement channel disabled.
 
 This function allows users to determine which measurements the user has configured to be stored in the measurement database. This function is called in value_set() to determine if the measurement should be added to the database.
 
 Function: value_get(channel)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
-
-Returns: The value stored with value_set() since get_measurement() was first called.
+- Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
+- Returns: The value stored with value_set() since get_measurement() was first called.
 
 This function is useful for referencing previously-acquired measurements without having to explicitly declare variables to hold the measurements. For example, a temperature and humidity sensor will acquire the measurements temperature and humidity, but dew point can also be calculated from these two measurements. In the below code, we check whether each measurement is enabled, then use value_set() to store the measurement. Then, we check if measurements 0, 1, and 2 are all enabled, we calculate the dew point with calculate_dewpoint() and set measurement 3.
 
@@ -228,13 +226,10 @@ This function is useful for referencing previously-acquired measurements without
 Function: filter_average(name, init_max=0, measurement=None)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parameter name: string, a dictionary key to store measurements
-
-Parameter init_max: integer, function must first be called with this, sets how many measurements to store/average.
-
-Parameter measurement: integer/float, the measurement to store in a rolling list to average.
-
-Returns: An average of past-stored measurements.
+- Parameter name: string, a dictionary key to store measurements
+- Parameter init_max: integer, function must first be called with this, sets how many measurements to store/average.
+- Parameter measurement: integer/float, the measurement to store in a rolling list to average.
+- Returns: An average of past-stored measurements.
 
 This function is used to average measurements. This is useful for smoothing out noisy signals such as from analog-to-digital converters. For instance, you can first call ``filter_average("light", init_max=20)`` in ``initialize_input()`` prior to storing several values.
 
@@ -255,9 +250,8 @@ You could also merely perform a rolling average of several past measurements rat
 Function: lock_acquire(lockfile, timeout)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parameter lockfile: string, the full path to the lock file to be created.
-
-Parameter timeout: integer, the timeout period for acquiring a lock.
+- Parameter lockfile: string, the full path to the lock file to be created.
+- Parameter timeout: integer, the timeout period for acquiring a lock.
 
 Returns: None
 
@@ -275,9 +269,8 @@ This is a non-blocking locking method for gaining access to shared resources, su
 Function: lock_release(lockfile)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parameter lockfile: string, the full path to the lock file.
-
-Returns: None
+- Parameter lockfile: string, the full path to the lock file.
+- Returns: None
 
 Releases a lock and forces the deletion of the lockfile.
 
