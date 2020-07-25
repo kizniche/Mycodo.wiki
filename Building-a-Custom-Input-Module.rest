@@ -340,7 +340,7 @@ When we get to ``__init__()``, we see we must first name the custom option varia
 Abstract Base Class Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-These are functions contained in the abstract base class AbstractInput of `base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__. These may be used within any Input module that inherits these functions.
+These are functions contained in the abstract base classes AbstractInput of `base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__ or AbstractBaseController of `abstract_base_controller.py <>`__. These may be used within all Input modules because they inherit these functions.
 
 Function: is_enabled(channel)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
