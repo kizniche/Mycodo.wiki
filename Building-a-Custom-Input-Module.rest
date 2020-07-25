@@ -20,7 +20,7 @@ Example module with all options: `example_all_options_temperature.py <https://gi
 Input Module Tutorial
 =====================
 
-Here is a brief explanation of the parts of a simple Input module to help develop your own. I'll be using the MCP9808 temperature sensor Input module (located at `Mycodo/mycodo/inputs/mcp9808.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/mcp9808.py>`__) for this basic tutorial, as these are the minimum components necessary for an Input module to operate. Following this will be an explanation of additional options and features available to Input modules for advanced use.
+This will be a brief tutorial covering the components of a simple Input module with the purpose of helping you develop your own. I'll be using the MCP9808 temperature sensor Input module (located at `Mycodo/mycodo/inputs/mcp9808.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/mcp9808.py>`__) for this example, as it contains the minimum components necessary for an Input module to operate. Following this tutorial will be additional options and functions available to Input modules for advanced use.
 
 Required Input Module Components
 --------------------------------
