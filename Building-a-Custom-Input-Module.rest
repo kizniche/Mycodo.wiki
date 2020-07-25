@@ -6,7 +6,7 @@
 Introduction
 ============
 
-Although there are many built-in Inputs in Mycodo to choose from, this is nowhere near how many sensors exist or cover all potential Input uses that may be desired. This is why the Input module import system has been implemented in Mycodo, which allows new Inputs to be created within a single file and imported into Mycodo and used natively within the system. An Input module can be imported into Mycodo on the ``Configure -> Input`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
+An Input module import system has been implemented in Mycodo to allow new Inputs to be created within a single file and imported into Mycodo for use within the system. An Input module can be imported into Mycodo on the ``Configure -> Input`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
 
 Resources
 =========
