@@ -144,7 +144,7 @@ There are other options that can be used within ``INPUT_INFORMATION``. Refer to 
 Class: InputModule
 ~~~~~~~~~~~~~~~~~~
 
-The ``InputModule`` class contains all the functions to query measurements from the sensor itself as well as any other functions, such as those to perform calibration. This class inherits from the `AbstractInput base class in `base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__.
+The ``InputModule`` class contains all the functions to query measurements from the sensor itself as well as any other functions, such as those to perform calibration. This class inherits from the `AbstractInput base class in base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__.
 
 .. code:: python
 
@@ -340,7 +340,7 @@ When we get to ``__init__()``, we see we must first name the custom option varia
 Abstract Base Class Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-These are functions contained in the abstract base class AbstractInput of [base_input.py](https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py). These may be used within any Input module that inherits these functions.
+These are functions contained in the abstract base class AbstractInput of `base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__. These may be used within any Input module that inherits these functions.
 
 Function: is_enabled(channel)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -398,6 +398,7 @@ Function: lock_acquire(lockfile, timeout)
 
 - Parameter lockfile: string, the full path to the lock file to be created.
 - Parameter timeout: integer, the timeout period for acquiring a lock.
+- Returns: True if successfully locked, False if not successfully locked
 
 Returns: None
 
@@ -405,12 +406,19 @@ This is a non-blocking locking method for gaining access to shared resources, su
 
 .. code:: python
 
-    self.lock_acquire("/var/lock/lockfile", timeout=10)
-    if self.locked["/var/lock/lockfile"]:
+    if self.lock_acquire("/var/lock/lockfile", timeout=10):
         try:
             # Code to run while we have a lock
         finally:
             self.lock_release("/var/lock/lockfile")
+
+Function: lock_locked(lockfile)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Parameter lockfile: string, the full path to the lock file.
+- Returns: True if locked, False if not locked
+
+Determines if a lock is already in place for a specific lockfile.
 
 Function: lock_release(lockfile)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
