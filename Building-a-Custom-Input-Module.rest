@@ -144,7 +144,7 @@ There are other options that can be used within ``INPUT_INFORMATION``. Refer to 
 Class: InputModule
 ~~~~~~~~~~~~~~~~~~
 
-The ``InputModule`` class contains all the functions to query measurements from the sensor itself as well as any other functions, such as those to perform calibration. This class inherits from the `AbstractInput base class in base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__.
+The ``InputModule`` class contains all the functions to query measurements from the sensor itself as well as any other functions, such as those to perform calibration. This class inherits from the `AbstractInput base class in `base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__.
 
 .. code:: python
 
