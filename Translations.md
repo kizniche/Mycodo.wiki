@@ -35,6 +35,10 @@ Finally, restart the web interface to test the display in Mycodo.
 
 ```sudo service mycodoflask restart```
 
+## Automatically translating PO files
+
+The Google translation toolkit was a great resource for importing and automatically translating PO translation files. However, this service was shut down at the end of 2019. An alternative that I've used with success is [naskio/po-auto-translation](https://github.com/naskio/po-auto-translation).
+
 ## Update a Preexisting Translation
 
 If you would like to rescan for new translatable texts and update a preexisting messages.po file without losing previous translation work, use the following commands instead of the above commands. Then edit with poedit (or similar app) and compile for it to take effect.
