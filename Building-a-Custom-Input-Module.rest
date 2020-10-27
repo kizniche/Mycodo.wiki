@@ -74,12 +74,14 @@ Measurement Units: valve
 
 Then, add them to measurements_dict, like so:
 
-measurements_dict = {
-    0: {
-        'measurement': 'valve_state',
-        'unit': 'valve'
+.. code:: python
+
+    measurements_dict = {
+        0: {
+            'measurement': 'valve_state',
+            'unit': 'valve'
+        }
     }
-}
 
 Input information Dictionary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
