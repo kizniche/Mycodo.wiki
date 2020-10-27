@@ -60,6 +60,27 @@ Had this sensor been capable of measuring more than one condition or if calculat
 
 Additionally, ``measurements_dict`` also requires both the units and measurements to exist in the measurement/unit database. You are required to add measurements and units from the ``Configure -> Measurements`` page if they don't already exist, prior to importing the Input module.
 
+For example, if there's a measurement you require but it doesn't currently exist in the database, do the following:
+
+Add the unit:
+Unit ID: valve
+Unit Name: Valve State
+Unit Abbreviation: Position
+
+Add the measurement:
+Measurement ID: valve_state
+Measurement Name: Valve State
+Measurement Units: valve
+
+Then, add them to measurements_dict, like so:
+
+measurements_dict = {
+    0: {
+        'measurement': 'valve_state',
+        'unit': 'valve'
+    }
+}
+
 Input information Dictionary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
