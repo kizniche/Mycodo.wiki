@@ -63,14 +63,16 @@ Additionally, ``measurements_dict`` also requires both the units and measurement
 For example, if there's a measurement you require but it doesn't currently exist in the database, do the following:
 
 Add the unit:
-Unit ID: valve
-Unit Name: Valve State
-Unit Abbreviation: Position
+
+- Unit ID: valve
+- Unit Name: Valve State
+- Unit Abbreviation: Position
 
 Add the measurement:
-Measurement ID: valve_state
-Measurement Name: Valve State
-Measurement Units: valve
+
+- Measurement ID: valve_state
+- Measurement Name: Valve State
+- Measurement Units: valve
 
 Then, add them to measurements_dict, like so:
 
