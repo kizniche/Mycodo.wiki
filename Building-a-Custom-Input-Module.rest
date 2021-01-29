@@ -419,22 +419,39 @@ This function is useful for referencing previously-acquired measurements without
      if self.is_enabled(2) and self.is_enabled(0) and self.is_enabled(1):
         self.value_set(2, calculate_dewpoint(self.value_get(0), self.value_get(1)))
 
-
 set_custom_option(option, value)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Parameter option: string, the name of the option you would like to set in the settings database
 - Parameter value: integer/float/string/list/dictionary, the value of the option you would like to set
+- Returns: None
 
 This function is useful for setting values that can be retrieved across Input activations (for example, you can record how many times the Input has been activated, by incrementing the stored value by 1 every time the Input is initialized). Typically, when an Input is deactivated and reactivated, all variables are reinitialized. To store a value that can be acquired after deactivating and reactivating, we can store the value in the settings database. Be mindful to use an option name that is distinct from any options already stored in the database, otherwise you may overwrite that value with your own.
+
+.. code:: python
+
+    if self.get_custom_option("my_custom_option_name"):
+        my_option = self.get_custom_option("my_custom_option_name")
+    else:
+        my_option = 0
+
+    self.set_custom_option("my_custom_option_name", my_option + 1)
 
 get_custom_option(option, value)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Parameter option: string, the name of the option you would like to get from the settings database
 - Parameter value: integer/float/string/list/dictionary, the value of the option you would like to get
+- Returns: None if the option cannot be found or the previously-set value if the option is found
 
-This function gets the value for the specified option from the settings database.
+This function gets the value for the specified option from the settings database. It's advised to use an if/else statement in order to set your variable to a default value if the option isn't found (if it's the first the Input has run and your option has not yet been set for the first time).
+
+.. code:: python
+
+    if self.get_custom_option("my_custom_option_name"):
+        my_option = self.get_custom_option("my_custom_option_name")
+    else:
+        my_option = 0
 
 Function: filter_average(name, init_max=0, measurement=None)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
