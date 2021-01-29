@@ -6,16 +6,16 @@
 Introduction
 ============
 
-An Input module import system has been implemented in Mycodo to allow new Inputs to be created within a single file and imported into Mycodo for use within the system. An Input module can be imported into Mycodo on the ``Configure -> Input`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
+An Input module import system has been implemented in Mycodo to allow new Inputs to be created within a single file and imported into Mycodo for use within the system. An Input module can be imported into Mycodo on the ``Configure -> Custom Inputs`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
 
 Resources
 =========
 
-Bult-in Modules: `Mycodo/mycodo/inputs <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/>`__
+Built-in Inputs: `Mycodo/mycodo/inputs <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/>`__
 
-Example module that generates random data: `minimal_humidity_temperature.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/minimal_humidity_temperature.py>`__
+Example Input that generates random data: `minimal_humidity_temperature.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/minimal_humidity_temperature.py>`__
 
-Example module with all options: `example_all_options_temperature.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/example_all_options_temperature.py>`__
+Example Input with all options: `example_all_options_temperature.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/example_all_options_temperature.py>`__
 
 Input Module Tutorial
 =====================
@@ -28,7 +28,7 @@ Required Input Module Components
 Measurements Dictionary
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-The first part of an input module is the ``measurements_dict`` dictionary. ``measurements_dict`` contains all measurements that you would wish to store in the measurements database. This could include measurements that the sensor is capable of measuring in addition to measurements that could be calculated. For the MCP9808, since only temperature is measured, ``measurements_dict`` looks like this:
+The first part of an Input module is the ``measurements_dict`` dictionary. ``measurements_dict`` contains all measurements that you might store in the measurements database for this Input. This could include measurements that the sensor is capable of measuring in addition to measurements that could be calculated. For the MCP9808, since only temperature is measured, ``measurements_dict`` looks like this:
 
 .. code:: python
 
@@ -39,7 +39,7 @@ The first part of an input module is the ``measurements_dict`` dictionary. ``mea
         }
     }
 
-Had this sensor been capable of measuring more than one condition or if calculated measurements were desired, additional dictionary entries could be added with an increasing dictionary key (0, 1, 2, etc.). This number is presented to the user as the channel of the Input. For instance, a temperature/humidity sensor may be able to measure only temperature and humidity, but dew point could be calculated from these two measurements. If dew point was desired to be stored in the measurement database, this would need to be included in ``measurements_dict``, like so:
+Had this sensor been capable of measuring more than one condition or if calculated measurements were desired, additional dictionary entries could be added with an incrementing dictionary key (0, 1, 2, etc.). This dictionary key number is presented to the user as the channel number of the Input. For instance, a temperature/humidity sensor may be able to measure only temperature and humidity, but dew point could be calculated from these two measurements. If dew point was desired to be stored in the measurement database, this would need to be included in ``measurements_dict``, like so:
 
 .. code:: python
 
@@ -72,7 +72,7 @@ Add the measurement:
 
 - Measurement ID: valve_state
 - Measurement Name: Valve State
-- Measurement Units: valve
+- Measurement Units (from Unit ID, above): valve
 
 Then, add them to measurements_dict, like so:
 
@@ -85,7 +85,7 @@ Then, add them to measurements_dict, like so:
         }
     }
 
-Input information Dictionary
+Input Information Dictionary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Next is the ``INPUT_INFORMATION`` dictionary, where all information about an input is contained. Let's take a look at this dictionary to see what's required for it to operate.
@@ -126,7 +126,7 @@ input_name_unique
 input_manufacturer, input_name, input_library, measurements_name
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``input_manufacturer`` is the manufacturer name, ``input_name`` is the input name, ``input_library`` is the library or libraries used to read the sensor, and ``measurements_name`` is the measurement or measurements that can be obtained from the input. These are all used to generate the Input name that's presented in the list of Inputs that can be added on the Data page. These names can be anything, but it's suggested to follow the format of the other Inputs.
+``input_manufacturer`` is the manufacturer name, ``input_name`` is the input name, ``input_library`` is the library or libraries used to read the sensor, and ``measurements_name`` is the measurement or measurements that can be obtained from the input. These are all used to generate the Input name that's presented in the list of Inputs that can be added on the Data page. These names can be anything, but it's suggested to follow the format of the other Inputs. If copying a built-in Input to modify for your own needs, it's advised to modify one or more of these values so your new Input's name will be distinguishable from the Input you copied.
 
 measurements_dict
 ^^^^^^^^^^^^^^^^^
@@ -136,17 +136,31 @@ measurements_dict
 dependencies_module
 ^^^^^^^^^^^^^^^^^^^
 
-Next is ``dependencies_module``, which contains all the software dependencies for the Input. This is structured as a list of tuples, with each tuple comprised of three strings. The first tuple string is used to indicate how the dependency should be installed. This can be "pip-pypi" to install a package from pypi.org with pip, "pip-git" to install a package from github.org with pip, or "apt" to install a package via apt. The second item is the Python library name that will be attempted to be imported to determine if the dependency has been met. The last item is the name used to install the library, either via pip or apt. In the above example, Adafruit_GPIO is a library available via pypi.org, and will be installed via pip with the command ``pip install Adafruit_GPIO``. Adafruit_MCP9808 is installed via pip as well, but uses a git repository instead of pypi, with the command ``pip install -e git://github.com/adafruit/Adafruit_Python_MCP9808.git#egg=adafruit-mcp9808``. When a user attempts to add this Input, Mycodo will check if these libraries are installed. If they are not installed, Mycodo will then automatically install them. See the other input modules as examples for how to properly format the dependencies list.
+Next is ``dependencies_module``, which contains all the software dependencies for the Input. This is structured as a list of tuples, with each tuple comprised of three strings.
+
+The first string is used to indicate how the dependency should be installed. This can be "pip-pypi" to install a package from pypi.org with pip, "pip-git" to install a package from github.org with pip, or "apt" to install a package via apt.
+
+The second string is the Python library name that will be attempted to be imported (if installed with pip), or the apt package name (if installed with apt), and is used to determine if the dependency is installed.
+
+The last string is the name used to install the library, either via pip or apt. In the above example, Adafruit_GPIO is a library available via pypi.org, and will be installed via pip with the command ``pip install Adafruit_GPIO``. Adafruit_MCP9808 is installed via pip as well, but uses a git repository instead of pypi, with the command ``pip install -e git://github.com/adafruit/Adafruit_Python_MCP9808.git#egg=adafruit-mcp9808``. If apt is specified, the install will proceed with the command ``sudo apt install package_name``.
+
+When a user attempts to add this Input, Mycodo will check if these libraries are installed. If they are not installed, Mycodo will then automatically install them. See the other input modules as examples for how to properly format the dependencies list.
+
+Note: For the "pip" install option, a package version can be specified, such as "Adafruit_GPIO==2.3.1", however this can cause conflicts if other Inputs or modules also have this package listed as a dependency and don't specify the same version number, which can cause a different version to be installed.
 
 interface
 ^^^^^^^^^
 
-Next is ``interface``, and is used to determine how to communicate with the Input. Since this input communicates with the sensor via the I2C bus, we specify ``I2C``. It's possible for some sensors to be able to communicate in multiple ways, such as ``UART``, ``1WIRE``, ``SPI``, ``FTDI``, among others. Add all applicable communication methods to the ``interfaces`` list. In the above example, the sensor only has an I2C interface. ``i2c_location`` defines a list of all possible I2C addresses that the sensor can be found at. If these are the only addresses that the sensor allows, ``i2c_address_editable`` should be set to False. However, if the sensor allows the user to reconfigure the address to something unique, this should be set to True to display an editable box for the user to define the I2C address rather than a pre-defined dropdown list.
+Next is ``interface``, and is used to determine how to communicate with the Input and what type of options to display to the user. Since this input communicates with the sensor via the I2C bus, we specify ``I2C``. It's possible for some sensors to be able to communicate in multiple ways, such as ``UART``, ``1WIRE``, ``SPI``, ``FTDI``, among others. For each interface you provide in this list, multiple Inputs will be listed on the Input Add dropdown. For instance, if an Input can be communicated with using both I2C and UART, then you will have the option of adding "[UART] My Input" or "[I2C] My Input". If the I2C variant is selected and added, the I2C Bus and I2C Address will be options available to the user to set. If the UART variant is added, the options for UART communication will be available to the user to set.
+
+Add all applicable communication methods to the ``interfaces`` list. In the above example, the sensor only has an I2C interface. ``i2c_location`` defines a list of strings for all possible I2C addresses that the sensor can be found at. If these are the only addresses that the sensor allows, ``i2c_address_editable`` should be set to False. However, if the sensor allows the user to reconfigure the address to something unique, this should be set to True to display an editable box for the user to define the I2C address rather than a pre-defined dropdown list.
+
+Note: If your Input communicated with a protocol other than I2C, it's recommended to find a built-in Input with the same communication interface to review the proper usage and formatting to properly develop your Input module.
 
 options_enabled, options_disabled
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Next is ``options_enabled`` and ``options_disabled``, which determine which Input options appear on the web interface with other Input options. Since we want to be able to set the I2C location (address and bus), we enable this to allow the option fields ``I2C Address`` and ``I2C Bus`` to appear as options the user can set. Additionally, the ``Period (seconds)`` and ``Pre Output`` options are enabled to allow them to be used with the Input as well. ``interface`` is disabled, meaning it will be visible with the other options, but it will be disabled and unable to be edited, allowing it to only indicate what interface has been selected for the Input.
+Next is ``options_enabled`` and ``options_disabled``, which determine which Input configuration options appear on the web interface for the user to set or view. Since we want to be able to set the relevant settings for I2C communication, we add "i2c_location" to ``options_enabled``, which will display the option fields ``I2C Address`` and ``I2C Bus`` as options for the user to set. Additionally, the ``Period (seconds)`` is enabled to set how often the Input acquires measurements and ``Pre Output`` is enabled to allow an Output to be selected that runs during measurement acquisition. ``interface`` is disabled, meaning it will be visible with the other options, but it will be disabled and unable to be edited, allowing it indicate what interface has been selected for the Input.
 
 The following table shows for each interface enabled, what needs to be included in ``options_enabled``, how to set default options, as well as the variables that are available within the module.
 
@@ -169,7 +183,7 @@ There are other options that can be used within ``INPUT_INFORMATION``. Refer to 
 Class: InputModule
 ~~~~~~~~~~~~~~~~~~
 
-The ``InputModule`` class contains all the functions to query measurements from the sensor itself as well as any other functions, such as those to perform calibration. This class inherits from the `AbstractInput base class in base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__.
+The ``InputModule`` class contains all the functions to query measurements from the sensor itself as well as any other functions, such as those to perform calibration, calculations, or other tasks. This class inherits from the `AbstractInput base class in base_input.py <https://github.com/kizniche/Mycodo/blob/master/mycodo/inputs/base_input.py>`__.
 
 .. code:: python
 
@@ -188,10 +202,14 @@ The ``InputModule`` class contains all the functions to query measurements from 
             """ Initialize the MCP9808 sensor class """
             from Adafruit_MCP9808 import MCP9808
     
-            self.sensor = MCP9808.MCP9808(
-                address=int(str(self.input_dev.i2c_location), 16),
-                busnum=self.input_dev.i2c_bus)
-            self.sensor.begin()
+            try:
+                self.sensor = MCP9808.MCP9808(
+                    address=int(str(self.input_dev.i2c_location), 16),
+                    busnum=self.input_dev.i2c_bus)
+                self.sensor.begin()
+                self.logger.info("Sensor initialized without causing an exception!")
+            except:
+                self.logger.exception("Exception encountered while initializing input!")
 
         def get_measurement(self):
             """ Gets the MCP9808's temperature in Celsius """
@@ -202,7 +220,9 @@ The ``InputModule`` class contains all the functions to query measurements from 
                 return
 
             try:
-                self.value_set(0, self.sensor.readTempC())
+                temperature_c = self.sensor.readTempC()
+                self.logger.debug("Value returned from the sensor library: {}. Saving to database.".format(temperature_c))
+                self.value_set(0, temperature_c)
                 return self.return_dict
             except Exception as msg:
                 self.logger.exception("Input read failure: {}".format(msg))
@@ -210,27 +230,32 @@ The ``InputModule`` class contains all the functions to query measurements from 
 Function: __init__()
 ^^^^^^^^^^^^^^^^^^^^
 
-``__init__()`` is executed upon the class instantiation, and is generally reserved for defining variable default values. Here, we set ``self.sensor`` to None to indicate it has not yet been set up.
+``__init__()`` is executed upon the class instantiation, and is generally reserved for defining variable default values. Here, we set ``self.sensor`` to None to indicate the Input has not yet been successfully initialized.
 
 Function: initialize_input()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``initialize_input()`` is executed following initialization. This is where our dependency library or libraries (if there are any) are typically imported and any classes initialized. In the above example code, we create an instance of the class ``MCP9808`` and assign this object to the variable ``self.sensor``. We initialize the class with the ``I2C address`` (input_dev.i2c_location) and ``I2C bus`` (input_dev.i2c_bus) parameters from input_dev, which is our database entry for this particular Input. The MCP9808 library also requires ``begin()`` to be called to properly initialize the library/sensor prior to querying the sensor for measurements.
+``initialize_input()`` is executed following instantiation. This is where our dependency library or other libraries (if there are any) are typically imported and any classes initialized. In the above example code, we create an instance of the class ``MCP9808`` from our imported library and assign this object to the variable ``self.sensor``. We initialize the class with the ``I2C address`` (input_dev.i2c_location) and ``I2C bus`` (input_dev.i2c_bus) parameters set by the user in the web user interface, and stored in input_dev of our settings database. The MCP9808 library also requires ``begin()`` to be called to properly initialize the library/sensor prior to querying the sensor for measurements.
 
 Function: get_measurement()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Next we have the ``get_measurement()`` function. This is called every ``Period`` to acquire a measurement from the sensor and store it in the measurement database. This function contains the code to query the sensor itself and the function to store the measurement that was obtained.
+Next we have the ``get_measurement()`` function. This is called every Input ``Period`` to acquire a measurement from the sensor and store it in the measurement database. This function contains the code to query the sensor itself and the function to store the measurement that was obtained.
 
 Function: value_set(channel, value, timestamp=None)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This sets the value in the template measurements dictionary that will be used to store the measurements in the measurements database. Only the measurements set in this way are stored in the measurements database following the return of the get_measurements() function. An optional ``timestamp`` may be provided as a datetime object in UTC time.
+This sets the value to store in the measurements database for the particular measurement channel. Only the measurements set with this function are stored in the measurements database following the return of the get_measurements() function. An optional ``timestamp`` may be provided as a datetime object in UTC time, otherwise the current time when get_measurements() returns is used.
 
-In the above code, we begin with ``self.return_dict = copy.deepcopy(measurements_dict)`` that creates a blank template of our measurement dictionary. Next, we check if ``self.sensor`` is still None or if it was successfully set up in ``initialize_input()``. Next, ``self.sensor.readTempC()`` is used to return a temperature measurement, and is passed as a parameter within ``self.value_set(0, self.sensor.readTempC())`` in order to store this measurement to our newly-created measurement template dictionary under the key 0 (which is our temperature measurement in ``measurements_dict``). If we desired to store additional measurements, such as humidity, under key 1 of our template, we would call ``self.value_set(1, humidity_value)``, where humidity_value is a float value representing the humidity. Last, we ``return self.return_dict`` to indicate all measurements were successfully obtained and the Input module should save the measurements that were stored in the template to the measurements database.
+In the above code, we begin with ``self.return_dict = copy.deepcopy(measurements_dict)`` that creates a blank template of our measurements dictionary. Next, we check if ``self.sensor`` is still None or if it was successfully set up in ``initialize_input()``. Next, we check if channel 0 is enabled with ``self.is_enabled(0)``. If enabled, we call ``self.sensor.readTempC()`` to return a temperature measurement and set temperature_c to that value. We then print a line in the Damon log with the returned value (if Log Level: Debug is enabled in the Input settings on the web user interface). Last, this temperature value is passed as a parameter within ``self.value_set(0, temperature_c)`` in order to indicate we wish to store this measurement in the database. If we desired to store additional measurements, such as humidity, under key 1 of our template, we would call ``self.value_set(1, humidity_value)``, where humidity_value is a numerical value representing the humidity. Last, we ``return self.return_dict`` to indicate all measurements were successfully obtained and the Input module should save the measurements that were stored in the template to the measurements database.
 
 Additional Input Module Components
 ----------------------------------
+
+Logging
+~~~~~~~
+
+Logging is a critical aspect of any software development. It can be used to provide feedback about what code is executing, when code is executing, and what the values of variables are, among other uses. There are three logging functions that you should become familiar with in order to effectively develop and debug Inputs: ``self.logging.info()``, ``self.logging.debug()``, and ``self.logging.exception()``. All log lines will be able to be viewed in the Daemon Log on the Configure -> Mycodo Logs page. ``self.logging.info()`` will always display a log line if it's executed, at the INFO level. ``self.logging.debug()`` will only display a log line if the option "Log Level: Debug" is enabled for the Input, which is nice to be able to have several diagnostic log lines in your Input but be able to quickly disable them by disabling "Log Level: Debug". Last, ``self.logging.exception()`` is useful for printing the full traceback of an exception, as can be seen in use in the try/except block during the input initialization.
 
 Custom Options
 ~~~~~~~~~~~~~~
@@ -373,7 +398,7 @@ Function: is_enabled(channel)
 - Parameter channel: integer, the numeric key of the ``measurements_dict`` dictionary of measurements.
 - Returns: True if measurement channel enabled, False if measurement channel disabled.
 
-This function allows users to determine which measurements the user has configured to be stored in the measurement database. This function is called in value_set() to determine if the measurement should be added to the database.
+This function checks if the particular measurement is enabled. If it is enabled, it returns True and the indented block beyond it executes, causing a measurement to be acquired and the value to be saved to the measurement database. This has only been added to this Input for demonstration purposes. Typically, for an Input with only one measurement, there's no need to check if it's enabled. However, if you are building an Input with multiple possible measurements, you can give the user the option to select which measurements they want to query the sensor library to measure and store in the measurement database. Since acquiring measurements takes time and storing measurements takes space, disabling unneeded measurements can save both time and space. To provide the user with an option to select which measurements are enabled, add the "measurements_select" option to the ``options_enabled`` list.
 
 Function: value_get(channel)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -393,6 +418,23 @@ This function is useful for referencing previously-acquired measurements without
 
      if self.is_enabled(2) and self.is_enabled(0) and self.is_enabled(1):
         self.value_set(2, calculate_dewpoint(self.value_get(0), self.value_get(1)))
+
+
+set_custom_option(option, value)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Parameter option: string, the name of the option you would like to set in the settings database
+- Parameter value: integer/float/string/list/dictionary, the value of the option you would like to set
+
+This function is useful for setting values that can be retrieved across Input activations (for example, you can record how many times the Input has been activated, by incrementing the stored value by 1 every time the Input is initialized). Typically, when an Input is deactivated and reactivated, all variables are reinitialized. To store a value that can be acquired after deactivating and reactivating, we can store the value in the settings database. Be mindful to use an option name that is distinct from any options already stored in the database, otherwise you may overwrite that value with your own.
+
+get_custom_option(option, value)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Parameter option: string, the name of the option you would like to get from the settings database
+- Parameter value: integer/float/string/list/dictionary, the value of the option you would like to get
+
+This function gets the value for the specified option from the settings database.
 
 Function: filter_average(name, init_max=0, measurement=None)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -429,11 +471,13 @@ This is a locking method for gaining access to shared resources, such as devices
 
 .. code:: python
 
-    if self.lock_acquire("/var/lock/lockfile", timeout=10):
+    if self.lock_acquire("/var/lock/lockfile_my_input", timeout=10):
         try:
-            # Code to run while we have a lock
+            # Code to run while we have a lock.
+            # Any other code also in a lockfile block like this using the same
+            # lockfile cannot run until this lock has been released.
         finally:
-            self.lock_release("/var/lock/lockfile")
+            self.lock_release("/var/lock/lockfile_my_input")
 
 Function: lock_locked(lockfile)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -454,4 +498,4 @@ Releases a lock and forces the deletion of the lockfile.
 Function: is_acquiring_measurement()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This function can be used to determine if an Input is currently acquiring a measurement by returning the value of ``self.acquiring_measurement``. This entails ``self.acquiring_measurement`` is set to True prior to measurement acquisition and set to False following it.
+This function can be used to determine if an Input is currently acquiring a measurement by returning the value of ``self.acquiring_measurement``. This entails ``self.acquiring_measurement`` is set to True prior to measurement acquisition and set to False after.
