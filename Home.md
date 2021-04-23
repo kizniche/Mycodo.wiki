@@ -2,7 +2,7 @@
 
 The majority of questions and issues can be resolved by referring to the [Mycodo Manual](https://kizniche.github.io/Mycodo). However, some documentation has been left out of the manual for various reasons and can be found here.
 
-## General (test)
+## General
 
 * [Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
 * [Building a Custom Input Module](https://github.com/kizniche/Mycodo/wiki/Building-a-Custom-Input-Module)
