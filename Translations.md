@@ -1,6 +1,6 @@
-Translation support has been added but there is currently a lack of translation languages. If you know another language and would like to create translations, use this guide.
+If you know another language and would like to create translations, use this guide. By far the easiest way to contribute to translations is to go to [https://translate.kylegabriel.com](http://translate.kylegabriel.com:8080/engage/mycodo/).
 
-Each language translation is contained in a messages.po file, and this file is all that's required for Mycodo to translate texts. After creating or updating this file, either email me this file (contact me at [kylegabriel.com/contact](http://kylegabriel.com/contact)) or make a pull request with that file to this repository.
+However, adding and editing translations files can be done manually. Each language translation is contained in a messages.po file, and this file is all that's required for Mycodo to translate texts. After creating or updating this file, either email me this file (contact me at [kylegabriel.com/contact](http://kylegabriel.com/contact)) or make a pull request with that file to this repository.
 
 ## Creating a New Translation
 
