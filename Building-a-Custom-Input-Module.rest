@@ -6,7 +6,7 @@
 Introduction
 ============
 
-An Input module import system has been implemented in Mycodo to allow new Inputs to be created within a single file and imported into Mycodo for use within the system. An Input module can be imported into Mycodo on the ``Configure -> Custom Inputs`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Data`` page.
+An Input module import system has been implemented in Mycodo to allow new Inputs to be created within a single file and imported into Mycodo for use within the system. An Input module can be imported into Mycodo on the ``Configure -> Custom Inputs`` page and will appear in the Add Input dropdown selection list on the ``Setup -> Input`` page.
 
 Resources
 =========
@@ -16,6 +16,8 @@ Built-in Inputs: `Mycodo/mycodo/inputs <https://github.com/kizniche/Mycodo/tree/
 Example Input that generates random data: `minimal_humidity_temperature.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/minimal_humidity_temperature.py>`__
 
 Example Input with all options: `example_all_options_temperature.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/example_all_options_temperature.py>`__
+
+Example Input with all options as well as per-channel options: `example_all_options_temperature_with_channel_options.py <https://github.com/kizniche/Mycodo/tree/master/mycodo/inputs/examples/example_all_options_temperature_with_channel_options.py>`__
 
 Input Module Tutorial
 =====================
@@ -138,7 +140,7 @@ dependencies_module
 
 Next is ``dependencies_module``, which contains all the software dependencies for the Input. This is structured as a list of tuples, with each tuple comprised of three strings.
 
-The first string is used to indicate how the dependency should be installed. This can be "pip-pypi" to install a package from pypi.org with pip, "pip-git" to install a package from github.org with pip, or "apt" to install a package via apt.
+The first string is used to indicate how the dependency should be installed. This can be "pip-pypi" to install a package from pypi.org with pip, "pip-git" to install a package from github.com with pip, or "apt" to install a package via apt.
 
 The second string is the Python library name that will be attempted to be imported (if installed with pip), or the apt package name (if installed with apt), and is used to determine if the dependency is installed.
 
@@ -146,7 +148,7 @@ The last string is the name used to install the library, either via pip or apt. 
 
 When a user attempts to add this Input, Mycodo will check if these libraries are installed. If they are not installed, Mycodo will then automatically install them. See the other input modules as examples for how to properly format the dependencies list.
 
-Note: For the "pip" install option, a package version can be specified, such as "Adafruit_GPIO==2.3.1", however this can cause conflicts if other Inputs or modules also have this package listed as a dependency and don't specify the same version number, which can cause a different version to be installed.
+Note: For the "pip" install option, a package version can be specified, such as "Adafruit-GPIO==2.3.1", however this can cause conflicts if other Inputs or modules also have this package listed as a dependency and don't specify the same version number, which can cause a different version to be installed.
 
 interface
 ^^^^^^^^^
