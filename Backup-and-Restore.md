@@ -36,6 +36,22 @@ The full restore command to select the earlier version from this example would b
 sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/Mycodo-backups/Mycodo-backup-2017-07-06_19-04-27-5.0.41
 ```
 
+#### Restoring a Backup Downloaded from the Backup Page
+
+If you downloaded a zip archive of a backup, it's a little more involved to restore. You will have to transfer the zip archive to the system you want to install or restore to, then extract the archive. If a ~/Mycodo directory already exists, you will need to rename it to make room for the restore. The directory you just extracted your backup to will then need to be renamed to ~/Mycodo. Then, if this is a system that has never had Mycodo installed before, run this command:
+
+```bash
+sudo ~/Mycodo/install/setup.sh
+```
+
+Otherwise, if you are restoring this to a system that has had Mycodo installed before, run this command to get the restore running:
+
+```bash
+sudo ~/Mycodo/mycodo/scripts/upgrade_post.sh
+```
+
+You may need to reboot after the script finishes to complete the restore.
+
 #### InfluxDB Database Backup (measurements)
 
 ```bash
