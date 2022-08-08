@@ -1,3 +1,5 @@
+This guide also exists as an [article on the forum](https://forum.radicaldiy.com/t/how-to-backup-and-restore-mycodo/1131), so much of this information has been duplicated to make it easier to find. Refer to both of these documents to understand and attempt to restore your system before asking for assistance.
+
 ### Mycodo
 
 Mycodo can be backed up and restored from the web UI, under the Configure -> Backup Restore page. This is the preferred method for backing up and restoring Mycodo settings and measurement data.
