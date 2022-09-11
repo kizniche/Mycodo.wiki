@@ -1,6 +1,12 @@
-If you know another language and would like to create translations, use this guide. By far the easiest way to contribute to translations is to go to [https://translate.kylegabriel.com](http://translate.kylegabriel.com:8080/engage/mycodo/).
+# Easy Method
 
-However, adding and editing translations files can be done manually. Each language translation is contained in a messages.po file, and this file is all that's required for Mycodo to translate texts. After creating or updating this file, either email me this file (contact me at [kylegabriel.com/contact](http://kylegabriel.com/contact)) or make a pull request with that file to this repository.
+Weblate has been set up as the primary way for contributing to Mycodo translations, at http://translate.kylegabriel.com:8080/engage/mycodo/. Please read [How To Contribute to Language Translations in Mycodo ](https://forum.radicaldiy.com/t/how-to-contribute-to-language-translations-in-mycodo/1162) for information about how to use Weblate. Any questions or issues can be discussed on the [Mycodo Forum](https://forum.radicaldiy.com).
+
+# Manual Method
+
+Adding and editing translation files can also be done manually. The below information is not the recommended method to contribute to translations anymore and is here merely for reference.
+
+Each language translation is contained in a messages.po file, and this file is all that's required for Mycodo to translate texts.
 
 ## Creating a New Translation
 
