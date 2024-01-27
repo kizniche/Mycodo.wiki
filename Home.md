@@ -7,7 +7,6 @@ The majority of questions and issues can be resolved by referring to the [Mycodo
 * [Diagnosing Issues](https://github.com/kizniche/Mycodo/wiki/Diagnosing-Issues)
 * [Building a Custom Input Module](https://github.com/kizniche/Mycodo/wiki/Building-a-Custom-Input-Module)
 * [Translations](https://github.com/kizniche/Mycodo/wiki/Translations)
-* [Mycodo and Docker](https://github.com/kizniche/Mycodo/wiki/Mycodo-and-Docker)
 * [Screenshots](https://github.com/kizniche/Mycodo/wiki/Screenshots)
 * [TODO](https://github.com/kizniche/Mycodo/wiki/TODO)
 
