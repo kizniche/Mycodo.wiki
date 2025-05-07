@@ -9,13 +9,13 @@ However, if you cannot access this page or prefer to do it from the command line
 #### Full Mycodo Backup (install directory and settings, no measurements)
 
 ```bash
-sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-create
+sudo /bin/bash /opt/Mycodo/mycodo/scripts/upgrade_commands.sh backup-create
 ```
 
 #### Restore a Full Mycodo Backup
 
 ```bash
-sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore <restore_backup>
+sudo /bin/bash /opt/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore <restore_backup>
 ```
 
 Replace ```<restore_backup>``` with the backup you would like restored. It must be the full location. Use the following command to see what backups exist.
@@ -35,21 +35,21 @@ drwxrwxr-x 9 mycodo mycodo 4096 Jun 19 23:33 Mycodo-backup-2017-07-06_19-04-27-5
 The full restore command to select the earlier version from this example would be
 
 ```bash
-sudo /bin/bash ~/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/Mycodo-backups/Mycodo-backup-2017-07-06_19-04-27-5.0.41
+sudo /bin/bash /opt/Mycodo/mycodo/scripts/upgrade_commands.sh backup-restore /var/Mycodo-backups/Mycodo-backup-2017-07-06_19-04-27-5.0.41
 ```
 
 #### Restoring a Backup Downloaded from the Backup Page
 
-If you downloaded a zip archive of a backup, it's a little more involved to restore. You will have to transfer the zip archive to the system you want to install or restore to, then extract the archive. If a ~/Mycodo directory already exists, you will need to rename it to make room for the restore. The directory you just extracted your backup to will then need to be renamed to ~/Mycodo. Then, if this is a system that has never had Mycodo installed before, run this command:
+If you downloaded a zip archive of a backup, it's a little more involved to restore. You will have to transfer the zip archive to the system you want to install or restore to, then extract the archive. If the /opt/Mycodo directory already exists, you will need to move it to make room for the restore. The directory you just extracted your backup to will then need to be moved to /opt/Mycodo. Then, if this is a system that has never had Mycodo installed before, run this command:
 
 ```bash
-sudo ~/Mycodo/install/setup.sh
+sudo /opt/Mycodo/install/setup.sh
 ```
 
 Otherwise, if you are restoring this to a system that has had Mycodo installed before, run this command to get the restore running:
 
 ```bash
-sudo ~/Mycodo/mycodo/scripts/upgrade_post.sh
+sudo /opt/Mycodo/mycodo/scripts/upgrade_post.sh
 ```
 
 You may need to reboot after the script finishes to complete the restore.
