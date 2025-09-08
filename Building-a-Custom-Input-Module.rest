@@ -206,9 +206,9 @@ The ``InputModule`` class contains all the functions to query measurements from 
             self.sensor = None
 
             if not testing:
-                self.initialize_input()
+                self.try_initialize()
 
-        def initialize_input(self):
+        def initialize(self):
             """ Initialize the MCP9808 sensor class """
             from Adafruit_MCP9808 import MCP9808
     
@@ -242,10 +242,10 @@ Function: __init__()
 
 ``__init__()`` is executed upon the class instantiation, and is generally reserved for defining variable default values. Here, we set ``self.sensor`` to None to indicate the Input has not yet been successfully initialized.
 
-Function: initialize_input()
+Function: initialize()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-``initialize_input()`` is executed following instantiation. This is where our dependency library or other libraries (if there are any) are typically imported and any classes initialized. In the above example code, we create an instance of the class ``MCP9808`` from our imported library and assign this object to the variable ``self.sensor``. We initialize the class with the ``I2C address`` (input_dev.i2c_location) and ``I2C bus`` (input_dev.i2c_bus) parameters set by the user in the web user interface, and stored in input_dev of our settings database. The MCP9808 library also requires ``begin()`` to be called to properly initialize the library/sensor prior to querying the sensor for measurements.
+``initialize()`` is executed following instantiation. This is where our dependency library or other libraries (if there are any) are typically imported and any classes initialized. In the above example code, we create an instance of the class ``MCP9808`` from our imported library and assign this object to the variable ``self.sensor``. We initialize the class with the ``I2C address`` (input_dev.i2c_location) and ``I2C bus`` (input_dev.i2c_bus) parameters set by the user in the web user interface, and stored in input_dev of our settings database. The MCP9808 library also requires ``begin()`` to be called to properly initialize the library/sensor prior to querying the sensor for measurements.
 
 Function: get_measurement()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -257,7 +257,7 @@ Function: value_set(channel, value, timestamp=None)
 
 This sets the value to store in the measurements database for the particular measurement channel. Only the measurements set with this function are stored in the measurements database following the return of the get_measurements() function. An optional ``timestamp`` may be provided as a datetime object in UTC time, otherwise the current time when get_measurements() returns is used.
 
-In the above code, we begin with ``self.return_dict = copy.deepcopy(measurements_dict)`` that creates a blank template of our measurements dictionary. Next, we check if ``self.sensor`` is still None or if it was successfully set up in ``initialize_input()``. Next, we check if channel 0 is enabled with ``self.is_enabled(0)``. If enabled, we call ``self.sensor.readTempC()`` to return a temperature measurement and set temperature_c to that value. We then print a line in the Damon log with the returned value (if Log Level: Debug is enabled in the Input settings on the web user interface). Last, this temperature value is passed as a parameter within ``self.value_set(0, temperature_c)`` in order to indicate we wish to store this measurement in the database. If we desired to store additional measurements, such as humidity, under key 1 of our template, we would call ``self.value_set(1, humidity_value)``, where humidity_value is a numerical value representing the humidity. Last, we ``return self.return_dict`` to indicate all measurements were successfully obtained and the Input module should save the measurements that were stored in the template to the measurements database.
+In the above code, we begin with ``self.return_dict = copy.deepcopy(measurements_dict)`` that creates a blank template of our measurements dictionary. Next, we check if ``self.sensor`` is still None or if it was successfully set up in ``initialize()``. Next, we check if channel 0 is enabled with ``self.is_enabled(0)``. If enabled, we call ``self.sensor.readTempC()`` to return a temperature measurement and set temperature_c to that value. We then print a line in the Damon log with the returned value (if Log Level: Debug is enabled in the Input settings on the web user interface). Last, this temperature value is passed as a parameter within ``self.value_set(0, temperature_c)`` in order to indicate we wish to store this measurement in the database. If we desired to store additional measurements, such as humidity, under key 1 of our template, we would call ``self.value_set(1, humidity_value)``, where humidity_value is a numerical value representing the humidity. Last, we ``return self.return_dict`` to indicate all measurements were successfully obtained and the Input module should save the measurements that were stored in the template to the measurements database.
 
 Additional Input Module Components
 ----------------------------------
@@ -478,7 +478,7 @@ Function: filter_average(name, init_max=0, measurement=None)
 - Parameter measurement: integer/float, the measurement to store in a rolling list to average.
 - Returns: An average of past-stored measurements.
 
-This function is used to average measurements. This is useful for smoothing out noisy signals such as from analog-to-digital converters. For instance, you can first call ``filter_average("light", init_max=20)`` in ``initialize_input()`` prior to storing several values.
+This function is used to average measurements. This is useful for smoothing out noisy signals such as from analog-to-digital converters. For instance, you can first call ``filter_average("light", init_max=20)`` in ``initialize()`` prior to storing several values.
 
 .. code:: python
 
